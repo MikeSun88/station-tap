@@ -750,6 +750,7 @@ var MISSION = 15; // daily mission: stations in one run
     try{
       if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
       if(audioCtx.state==="suspended") audioCtx.resume();
+      if(typeof startBgm === "function") startBgm();
       return audioCtx;
     }catch(e){ return null; }
   }
@@ -774,10 +775,39 @@ var MISSION = 15; // daily mission: stations in one run
   function sfxTick(){ tone(1050, .06, "square", 0, .05); }
   function buzz(ms){ try{ if(navigator.vibrate) navigator.vibrate(ms); }catch(e){} }
 
+  /* ---------------- BGM: cheerful train melody loop (WebAudio) ---------------- */
+  var bgmTimer = null, bgmStep = 0;
+  var BGM_MELODY = [523,659,784,659, 880,784,659,587, 523,659,784,1047, 880,784,659,0,
+                    587,659,784,659, 880,1047,880,784, 659,587,523,587, 659,0,523,0];
+  var BGM_BASS = [131,0,196,0, 147,0,196,0, 131,0,196,0, 175,0,147,0,
+                  147,0,196,0, 175,0,196,0, 131,0,147,0, 131,0,98,0];
+  function bgmNote(freq, dur, type, vol){
+    if(!freq || !audioCtx) return;
+    var t0 = audioCtx.currentTime;
+    var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = type; osc.frequency.setValueAtTime(freq, t0);
+    gain.gain.setValueAtTime(vol, t0);
+    gain.gain.exponentialRampToValueAtTime(0.001, t0+dur);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(t0); osc.stop(t0+dur+0.02);
+  }
+  function startBgm(){
+    if(bgmTimer || !soundOn || !audioCtx) return;
+    bgmTimer = setInterval(function(){
+      if(!soundOn){ stopBgm(); return; }
+      var i = bgmStep % BGM_MELODY.length;
+      bgmNote(BGM_MELODY[i], .24, "triangle", .055);
+      bgmNote(BGM_BASS[i], .3, "sine", .07);
+      if(i % 4 === 2) bgmNote(1568, .05, "square", .012);
+      bgmStep++;
+    }, 265);
+  }
+  function stopBgm(){ if(bgmTimer){ clearInterval(bgmTimer); bgmTimer = null; } }
+
   $("sound-btn").addEventListener("click", function(){
     soundOn = !soundOn;
     this.textContent = soundOn ? "🔊" : "🔇";
-    if(soundOn){ ensureAudio(); tone(880,.12,"triangle",0,.15); }
+    if(soundOn){ ensureAudio(); tone(880,.12,"triangle",0,.15); } else { stopBgm(); }
     toast(soundOn ? "音オン 🔊" : "音オフ 🔇");
   });
 

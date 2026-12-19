@@ -424,6 +424,26 @@ padding:22px 22px 18px; text-align:center; width:min(330px,88vw); box-shadow:var
 .final-score{position:relative}
 [hidden]{display:none !important}
   .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+
+/* ---------- v2 learn + reward ---------- */
+.learn-btn{background:linear-gradient(180deg,#35c476,var(--green))!important; box-shadow:0 7px 0 #04663a!important; font-size:23px!important}
+.learn-btn:active{box-shadow:0 2px 0 #04663a!important}
+.collection-progress{margin-top:12px}
+.collection-progress .cp-label{display:flex;justify-content:space-between;gap:8px;font-weight:900;font-size:14px}
+.collection-progress .cp-bar{height:18px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden;margin-top:6px}
+.collection-progress .cp-fill{height:100%;width:0;border-radius:999px;background:repeating-linear-gradient(45deg,var(--green) 0 12px,#35c476 12px 24px);transition:width .6s ease}
+.stamp-book{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.stamp-book .got-chip{border:2px solid var(--band,#0072bc);background:color-mix(in srgb,var(--band,#0072bc) 12%,#fff);border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:800}
+.learned-list{display:grid;gap:9px;margin-top:11px}
+.learned-card{border:2.5px solid var(--band,#0072bc);border-left:10px solid var(--band,#0072bc);border-radius:16px;padding:9px 12px;background:#fff;text-align:left}
+.learned-card b{font-family:"Zen Maru Gothic",sans-serif;font-size:19px}
+.learned-card .meta{font-size:12px;font-weight:800;color:var(--ink-soft);margin-left:6px}
+.learned-card p{margin:3px 0 0!important;font-size:13.5px;overflow-wrap:anywhere}
+.learn-card{margin-top:14px;background:#fff;border:3px solid var(--green);border-radius:20px;padding:14px 16px;box-shadow:var(--shadow);text-align:center}
+.learn-card .lc-title{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:24px}
+.learn-card .lc-meta{font-weight:800;color:var(--ink-soft);font-size:13px;margin-top:2px}
+.learn-card p{font-weight:700;line-height:1.65;margin:8px 0 0;color:var(--ink);overflow-wrap:anywhere}
+.learn-card .big-btn{font-size:21px;padding:11px 16px}
 /* LINE MINI App endpoint build: players see only the game */
 .mode-toggle{display:none !important}
 #yt-kit,#line-notes{display:none !important}
@@ -488,6 +508,7 @@ html{background:#bfe8ff}
     </div>
 
     <button class="big-btn" id="start-btn" type="button">出発！ あそぶ<small>START · 60 SECONDS</small></button>
+    <button class="big-btn learn-btn" id="learn-btn" type="button">📖 まなぶモード<small>LEARN · NO TIMER</small></button>
 
     <div class="panel">
       <h2>今週のスタンプ<small>DAILY STREAK</small></h2>
@@ -498,8 +519,15 @@ html{background:#bfe8ff}
 
     <div class="panel">
       <h2>都道府県スタンプ帳<small>COLLECTION</small></h2>
-      <p>駅を当てると、その都道府県にスタンプが増えるよ。全部集められるかな？</p>
+      <p>駅を当てるとスタンプが増えるよ。集めた駅は次に開いても残るよ。</p>
+      <div class="collection-progress">
+        <div class="cp-label"><span>🚃 全駅コレクション</span><span id="home-progress-label">0 / 36</span></div>
+        <div class="cp-bar"><div class="cp-fill" id="home-progress-fill"></div></div>
+        <div class="cp-label" style="margin-top:8px"><span>大阪の駅</span><span id="home-osaka-label">0 / 8</span></div>
+        <div class="cp-bar"><div class="cp-fill" id="home-osaka-fill"></div></div>
+      </div>
       <div class="stamps" id="home-stamps"></div>
+      <div class="stamp-book" id="home-stamp-book" aria-label="集めた駅スタンプ"></div>
     </div>
 
  <div class="panel" id="yt-kit" hidden>
@@ -597,6 +625,12 @@ html{background:#bfe8ff}
       <div class="grid" id="grid" role="group" aria-label="駅カード"></div>
     </div>
 
+    <div class="learn-card" id="learn-card" hidden>
+      <div class="lc-title" id="learn-card-title">梅田</div>
+      <div class="lc-meta" id="learn-card-meta"></div>
+      <p id="learn-card-fact"></p>
+      <button class="big-btn blue" id="learn-next-btn" type="button">つぎの駅へ<small>NEXT STATION</small></button>
+    </div>
     <p class="run-strip" id="run-strip">正解 0駅 · 5コンボで +3秒ボーナス！</p>
     <div class="quit-row"><button class="quit-btn" id="quit-btn" type="button">やめる（ホームへ）</button></div>
     <p class="sr-only" aria-live="polite" id="live-region"></p>
@@ -630,6 +664,16 @@ html{background:#bfe8ff}
       <h2>新しく集めた駅<small>NEW STATIONS</small></h2>
       <div class="new-stations" id="new-stations"></div>
       <p id="collection-msg"></p>
+      <div class="collection-progress">
+        <div class="cp-label"><span>🚃 全駅コレクション</span><span id="result-progress-label">0 / 36</span></div>
+        <div class="cp-bar"><div class="cp-fill" id="result-progress-fill"></div></div>
+      </div>
+    </div>
+
+    <div class="panel" id="learned-panel">
+      <h2>今日学んだ駅<small>STATIONS YOU LEARNED</small></h2>
+      <p>急がなくて大丈夫。ここでゆっくり読んでね。</p>
+      <div class="learned-list" id="learned-list"></div>
     </div>
 
     <div class="panel">
@@ -671,55 +715,73 @@ html{background:#bfe8ff}
 
   /* ---------------- data: 36 stations, 11 prefectures ---------------- */
   var STATIONS = [
-    {name:"梅田", kana:"うめだ", roma:"Umeda", pref:"大阪", line:"御堂筋線", color:"#e60012"},
-    {name:"難波", kana:"なんば", roma:"Namba", pref:"大阪", line:"御堂筋線", color:"#e60012"},
-    {name:"天王寺", kana:"てんのうじ", roma:"Tennoji", pref:"大阪", line:"御堂筋線", color:"#e60012"},
-    {name:"新大阪", kana:"しんおおさか", roma:"Shin-Osaka", pref:"大阪", line:"御堂筋線", color:"#e60012"},
-    {name:"心斎橋", kana:"しんさいばし", roma:"Shinsaibashi", pref:"大阪", line:"御堂筋線", color:"#e60012"},
-    {name:"京橋", kana:"きょうばし", roma:"Kyobashi", pref:"大阪", line:"大阪環状線", color:"#dd7a00"},
-    {name:"鶴橋", kana:"つるはし", roma:"Tsuruhashi", pref:"大阪", line:"大阪環状線", color:"#dd7a00"},
-    {name:"天満", kana:"てんま", roma:"Temma", pref:"大阪", line:"大阪環状線", color:"#dd7a00"},
-    {name:"新宿", kana:"しんじゅく", roma:"Shinjuku", pref:"東京", line:"山手線", color:"#5da130"},
-    {name:"渋谷", kana:"しぶや", roma:"Shibuya", pref:"東京", line:"山手線", color:"#5da130"},
-    {name:"池袋", kana:"いけぶくろ", roma:"Ikebukuro", pref:"東京", line:"山手線", color:"#5da130"},
-    {name:"上野", kana:"うえの", roma:"Ueno", pref:"東京", line:"山手線", color:"#5da130"},
-    {name:"品川", kana:"しながわ", roma:"Shinagawa", pref:"東京", line:"山手線", color:"#5da130"},
-    {name:"秋葉原", kana:"あきはばら", roma:"Akihabara", pref:"東京", line:"山手線", color:"#5da130"},
-    {name:"浅草", kana:"あさくさ", roma:"Asakusa", pref:"東京", line:"銀座線", color:"#dd7a00"},
-    {name:"銀座", kana:"ぎんざ", roma:"Ginza", pref:"東京", line:"銀座線", color:"#dd7a00"},
-    {name:"京都", kana:"きょうと", roma:"Kyoto", pref:"京都", line:"JR京都線", color:"#0072bc"},
-    {name:"四条", kana:"しじょう", roma:"Shijo", pref:"京都", line:"烏丸線", color:"#009944"},
-    {name:"嵐山", kana:"あらしやま", roma:"Arashiyama", pref:"京都", line:"嵐電", color:"#7b4ba8"},
-    {name:"伏見稲荷", kana:"ふしみいなり", roma:"Fushimi-Inari", pref:"京都", line:"JR奈良線", color:"#a65a2e"},
-    {name:"神戸三宮", kana:"こうべさんのみや", roma:"Kobe-Sannomiya", pref:"兵庫", line:"阪急神戸線", color:"#6b1f2a"},
-    {name:"元町", kana:"もとまち", roma:"Motomachi", pref:"兵庫", line:"JR神戸線", color:"#0072bc"},
-    {name:"宝塚", kana:"たからづか", roma:"Takarazuka", pref:"兵庫", line:"阪急宝塚線", color:"#6b1f2a"},
-    {name:"姫路", kana:"ひめじ", roma:"Himeji", pref:"兵庫", line:"JR神戸線", color:"#0072bc"},
-    {name:"奈良", kana:"なら", roma:"Nara", pref:"奈良", line:"JR大和路線", color:"#d63d82"},
-    {name:"近鉄奈良", kana:"きんてつなら", roma:"Kintetsu-Nara", pref:"奈良", line:"近鉄奈良線", color:"#e60012"},
-    {name:"名古屋", kana:"なごや", roma:"Nagoya", pref:"愛知", line:"JR東海道線", color:"#dd7a00"},
-    {name:"栄", kana:"さかえ", roma:"Sakae", pref:"愛知", line:"東山線", color:"#c98a00"},
-    {name:"博多", kana:"はかた", roma:"Hakata", pref:"福岡", line:"JR鹿児島線", color:"#e60012"},
-    {name:"天神", kana:"てんじん", roma:"Tenjin", pref:"福岡", line:"空港線", color:"#dd7a00"},
-    {name:"札幌", kana:"さっぽろ", roma:"Sapporo", pref:"北海道", line:"JR函館線", color:"#0099a8"},
-    {name:"小樽", kana:"おたる", roma:"Otaru", pref:"北海道", line:"JR函館線", color:"#0099a8"},
-    {name:"横浜", kana:"よこはま", roma:"Yokohama", pref:"神奈川", line:"JR東海道線", color:"#dd7a00"},
-    {name:"鎌倉", kana:"かまくら", roma:"Kamakura", pref:"神奈川", line:"JR横須賀線", color:"#0072bc"},
-    {name:"仙台", kana:"せんだい", roma:"Sendai", pref:"宮城", line:"JR東北線", color:"#009944"},
-    {name:"広島", kana:"ひろしま", roma:"Hiroshima", pref:"広島", line:"JR山陽線", color:"#0072bc"}
+    {name:"梅田", kana:"うめだ", roma:"Umeda", pref:"大阪", line:"御堂筋線", color:"#e60012", fact:"大阪駅と地下でつながる大阪の中心。阪急・阪神も集まるよ。"},
+    {name:"難波", kana:"なんば", roma:"Namba", pref:"大阪", line:"御堂筋線", color:"#e60012", fact:"道頓堀や心斎橋へ歩ける、食い倒れの街の玄関口。"},
+    {name:"天王寺", kana:"てんのうじ", roma:"Tennoji", pref:"大阪", line:"御堂筋線", color:"#e60012", fact:"あべのハルカスの足元。通天閣へも近いよ。"},
+    {name:"新大阪", kana:"しんおおさか", roma:"Shin-Osaka", pref:"大阪", line:"御堂筋線", color:"#e60012", fact:"新幹線が止まる大阪の玄関口。東京まで約2時間半。"},
+    {name:"心斎橋", kana:"しんさいばし", roma:"Shinsaibashi", pref:"大阪", line:"御堂筋線", color:"#e60012", fact:"心斎橋筋商店街と道頓堀に近い、買い物の街。"},
+    {name:"京橋", kana:"きょうばし", roma:"Kyobashi", pref:"大阪", line:"大阪環状線", color:"#dd7a00", fact:"大阪城公園に近い、環状線と京阪の乗り換え駅。"},
+    {name:"鶴橋", kana:"つるはし", roma:"Tsuruhashi", pref:"大阪", line:"大阪環状線", color:"#dd7a00", fact:"焼肉と韓国料理のお店が多い駅前が有名。"},
+    {name:"天満", kana:"てんま", roma:"Temma", pref:"大阪", line:"大阪環状線", color:"#dd7a00", fact:"日本一長い商店街、天神橋筋商店街の近く。"},
+    {name:"新宿", kana:"しんじゅく", roma:"Shinjuku", pref:"東京", line:"山手線", color:"#5da130", fact:"世界でも利用者が多い駅。都庁や歌舞伎町が近いよ。"},
+    {name:"渋谷", kana:"しぶや", roma:"Shibuya", pref:"東京", line:"山手線", color:"#5da130", fact:"スクランブル交差点とハチ公像が駅前にあるよ。"},
+    {name:"池袋", kana:"いけぶくろ", roma:"Ikebukuro", pref:"東京", line:"山手線", color:"#5da130", fact:"サンシャインシティやアニメのお店が多い街。"},
+    {name:"上野", kana:"うえの", roma:"Ueno", pref:"東京", line:"山手線", color:"#5da130", fact:"上野動物園と博物館・美術館が集まる文化の街。"},
+    {name:"品川", kana:"しながわ", roma:"Shinagawa", pref:"東京", line:"山手線", color:"#5da130", fact:"新幹線も止まる駅。羽田空港へ京急で一本。"},
+    {name:"秋葉原", kana:"あきはばら", roma:"Akihabara", pref:"東京", line:"山手線", color:"#5da130", fact:"電気街とアニメ・ゲームのお店が集まる街。"},
+    {name:"浅草", kana:"あさくさ", roma:"Asakusa", pref:"東京", line:"銀座線", color:"#dd7a00", fact:"浅草寺と雷門へ歩いてすぐ。銀座線の始発駅。"},
+    {name:"銀座", kana:"ぎんざ", roma:"Ginza", pref:"東京", line:"銀座線", color:"#dd7a00", fact:"高級ブランド店が並ぶ買い物の街。和光の時計塔が目印。"},
+    {name:"京都", kana:"きょうと", roma:"Kyoto", pref:"京都", line:"JR京都線", color:"#0072bc", fact:"京都駅ビルは巨大なガラスの建物。新幹線も止まるよ。"},
+    {name:"四条", kana:"しじょう", roma:"Shijo", pref:"京都", line:"烏丸線", color:"#009944", fact:"京都の繁華街。四条河原町や錦市場に近いよ。"},
+    {name:"嵐山", kana:"あらしやま", roma:"Arashiyama", pref:"京都", line:"嵐電", color:"#7b4ba8", fact:"渡月橋と竹林の小径が有名な観光地。"},
+    {name:"伏見稲荷", kana:"ふしみいなり", roma:"Fushimi-Inari", pref:"京都", line:"JR奈良線", color:"#a65a2e", fact:"千本鳥居で知られる伏見稲荷大社の最寄り駅。"},
+    {name:"神戸三宮", kana:"こうべさんのみや", roma:"Kobe-Sannomiya", pref:"兵庫", line:"阪急神戸線", color:"#6b1f2a", fact:"神戸の中心。北野異人館や南京町へ行きやすいよ。"},
+    {name:"元町", kana:"もとまち", roma:"Motomachi", pref:"兵庫", line:"JR神戸線", color:"#0072bc", fact:"南京町（中華街）と旧居留地に近い駅。"},
+    {name:"宝塚", kana:"たからづか", roma:"Takarazuka", pref:"兵庫", line:"阪急宝塚線", color:"#6b1f2a", fact:"宝塚歌劇の劇場がある街。手塚治虫記念館も近いよ。"},
+    {name:"姫路", kana:"ひめじ", roma:"Himeji", pref:"兵庫", line:"JR神戸線", color:"#0072bc", fact:"世界遺産・姫路城の最寄り駅。白いお城が見えるよ。"},
+    {name:"奈良", kana:"なら", roma:"Nara", pref:"奈良", line:"JR大和路線", color:"#d63d82", fact:"奈良公園と東大寺へ向かう玄関口の一つ。鹿に会えるよ。"},
+    {name:"近鉄奈良", kana:"きんてつなら", roma:"Kintetsu-Nara", pref:"奈良", line:"近鉄奈良線", color:"#e60012", fact:"奈良公園に近く、東大寺や興福寺へ歩きやすいよ。"},
+    {name:"名古屋", kana:"なごや", roma:"Nagoya", pref:"愛知", line:"JR東海道線", color:"#dd7a00", fact:"きしめんや味噌カツなど名古屋めしの玄関口。新幹線も止まるよ。"},
+    {name:"栄", kana:"さかえ", roma:"Sakae", pref:"愛知", line:"東山線", color:"#c98a00", fact:"テレビ塔（中部電力 MIRAI TOWER）がある名古屋の繁華街。"},
+    {name:"博多", kana:"はかた", roma:"Hakata", pref:"福岡", line:"JR鹿児島線", color:"#e60012", fact:"とんこつラーメンと屋台の街・福岡の玄関口。新幹線も止まるよ。"},
+    {name:"天神", kana:"てんじん", roma:"Tenjin", pref:"福岡", line:"空港線", color:"#dd7a00", fact:"福岡の買い物中心地。屋台や中洲にも近いよ。"},
+    {name:"札幌", kana:"さっぽろ", roma:"Sapporo", pref:"北海道", line:"JR函館線", color:"#0099a8", fact:"札幌駅直結の展望室から街を見渡せる。雪まつりの街。"},
+    {name:"小樽", kana:"おたる", roma:"Otaru", pref:"北海道", line:"JR函館線", color:"#0099a8", fact:"運河とガラス・オルゴールの店が並ぶ港町。"},
+    {name:"横浜", kana:"よこはま", roma:"Yokohama", pref:"神奈川", line:"JR東海道線", color:"#dd7a00", fact:"みなとみらいや中華街へ行きやすい、港の街の玄関口。"},
+    {name:"鎌倉", kana:"かまくら", roma:"Kamakura", pref:"神奈川", line:"JR横須賀線", color:"#0072bc", fact:"鶴岡八幡宮や大仏で知られる古都の玄関口。"},
+    {name:"仙台", kana:"せんだい", roma:"Sendai", pref:"宮城", line:"JR東北線", color:"#009944", fact:"牛タンと七夕まつりで知られる、東北最大の都市の玄関口。"},
+    {name:"広島", kana:"ひろしま", roma:"Hiroshima", pref:"広島", line:"JR山陽線", color:"#0072bc", fact:"お好み焼きの街。原爆ドームや宮島への玄関口。"}
   ];
   var PREF_COLORS = {"大阪":"#e60012","東京":"#5da130","京都":"#7b4ba8","兵庫":"#0072bc","奈良":"#d63d82","愛知":"#dd7a00","福岡":"#0099a8","北海道":"#1f8fc4","神奈川":"#009944","宮城":"#a65a2e","広島":"#d63d82"};
   var PREFS = [];
   STATIONS.forEach(function(s){ if(PREFS.indexOf(s.pref)<0) PREFS.push(s.pref); });
 
-  /* ---------------- state (in-memory prototype) ---------------- */
-  var best = 0;
-  var collected = {};           // station name -> true, across runs this session
+  /* ---------------- state (persisted collection) ---------------- */
+  var SAVE_KEY = "stationTapV2";
+  function loadSave(){
+    try{
+      var raw = window.localStorage && localStorage.getItem(SAVE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    }catch(e){ return {}; }
+  }
+  var saved = loadSave();
+  var best = saved.best || 0;
+  var collected = {};
+  (saved.collected || []).forEach(function(name){
+    if(STATIONS.some(function(st){ return st.name===name; })) collected[name]=true;
+  });
+  function saveProgress(){
+    try{
+      if(window.localStorage) localStorage.setItem(SAVE_KEY, JSON.stringify({
+        collected:Object.keys(collected), best:best, bestCorrect:bestCorrect
+      }));
+    }catch(e){ /* private mode etc: keep playing in-memory */ }
+  }
  var streakDays = 3; // mock daily streak
 var playedToday = false;
 var soundOn = true;
 var mode = "line"; // "line" | "youtube"
-var bestCorrect = 0; // best stations in one run, this session
+var bestCorrect = saved.bestCorrect || 0;
 var MISSION = 15; // daily mission: stations in one run
 
   var game = null;              // active run
@@ -851,6 +913,23 @@ var MISSION = 15; // daily mission: stations in one run
 : "🎯 今日のミッション：1回で" + MISSION + "駅当てよう（今の最高 " + bestCorrect + "駅）";
 renderWeek($("week-row"));
 renderStamps();
+var osakaTotal = STATIONS.filter(function(st){return st.pref==="大阪";}).length;
+var osakaGot = STATIONS.filter(function(st){return st.pref==="大阪" && collected[st.name];}).length;
+$("home-progress-label").textContent = collectedCount() + " / " + STATIONS.length;
+$("home-progress-fill").style.width = Math.round(collectedCount()/STATIONS.length*100) + "%";
+$("home-osaka-label").textContent = osakaGot + " / " + osakaTotal;
+$("home-osaka-fill").style.width = Math.round(osakaGot/osakaTotal*100) + "%";
+var book = $("home-stamp-book"); book.innerHTML = "";
+var gotStations = STATIONS.filter(function(st){return collected[st.name];});
+if(gotStations.length){
+  gotStations.forEach(function(st){
+    var chip=document.createElement("span"); chip.className="got-chip";
+    chip.style.setProperty("--band", st.color);
+    chip.textContent="✓ "+st.name; book.appendChild(chip);
+  });
+}else{
+  book.innerHTML="<span class='got-chip' style='--band:#9fc6e2'>まだスタンプなし。1駅当ててみよう！</span>";
+}
 }
 
   /* ---------------- game flow ---------------- */
@@ -861,9 +940,13 @@ renderStamps();
     game = {
       score:0, combo:0, maxCombo:0, lives:3, correct:0, wrong:0,
  target:null, lastTargetName:null, promptAt:0, locked:true,
-endAt:0, lastTickSec:99, newStations:[], finished:false,
-paused:false, pausedAt:0
+endAt:0, lastTickSec:99, newStations:[], learned:[], finished:false,
+paused:false, pausedAt:0, learn:false
 };
+document.querySelector(".hud").style.display="";
+document.querySelector(".timer-row").style.display="";
+$("learn-card").hidden=true;
+document.querySelector(".prompt-main .find").textContent="この駅をタップ！";
 $("pause-overlay").classList.remove("show");
 show("game");
     updateHud();
@@ -894,6 +977,33 @@ show("game");
       }
     }
     step();
+  }
+
+  function startLearn(){
+    ensureAudio();
+    game = {
+      score:0, combo:0, maxCombo:0, lives:3, correct:0, wrong:0,
+      target:null, lastTargetName:null, promptAt:0, locked:false,
+      endAt:0, lastTickSec:99, newStations:[], learned:[], finished:false,
+      paused:false, pausedAt:0, learn:true
+    };
+    clearInterval(timerId);
+    $("pause-overlay").classList.remove("show");
+    $("countdown").classList.remove("show");
+    document.querySelector(".hud").style.display="none";
+    document.querySelector(".timer-row").style.display="none";
+    $("learn-card").hidden=true;
+    document.querySelector(".prompt-main .find").textContent="ゆっくり探してタップしてね📖";
+    show("game");
+    nextRound();
+    toast("まなぶモード：タイマーなし、自分のペースでね📖");
+  }
+  function showLearnCard(station, isNew){
+    $("learn-card-title").textContent = (isNew ? "🎉 新しいスタンプ！ " : "✓ ") + station.name + "（" + station.kana + "）";
+    $("learn-card-meta").textContent = station.pref + " · " + station.line + " · 集めた駅 " + collectedCount() + "/" + STATIONS.length;
+    $("learn-card-fact").textContent = station.fact || "";
+    $("learn-card").hidden=false;
+    $("learn-next-btn").focus({preventScroll:true});
   }
 
   function startTimer(){
@@ -998,6 +1108,30 @@ n.classList.toggle("low", remainMs<=10000);
   function onTap(station, card){
  if(!game || game.finished || game.locked || game.paused) return;
 ensureAudio();
+ if(game.learn){
+   if(station.name === game.target.name){
+     game.locked = true;
+     game.correct++;
+     if(!game.learned.some(function(st){return st.name===station.name;})) game.learned.push(station);
+     var learnIsNew = !collected[station.name];
+     if(learnIsNew){ collected[station.name]=true; game.newStations.push(station); }
+     saveProgress();
+     card.classList.add("correct");
+     card.insertAdjacentHTML("beforeend", "<span class='mark'>○</span>");
+     burst(card); sfxCorrect(game.correct); buzz(15);
+     feedback("せいかい！", "");
+     updateRunStrip();
+     showLearnCard(station, learnIsNew);
+   }else{
+     game.wrong++;
+     card.classList.add("wrong");
+     card.insertAdjacentHTML("beforeend", "<span class='mark'>×</span>");
+     card.disabled = true;
+     sfxWrong(); buzz(40);
+     feedback("ちがうよ、もう一度", "bad");
+   }
+   return;
+ }
 
  if(station.name === game.target.name){
 game.locked = true;
@@ -1017,8 +1151,10 @@ tone(1047,.18,"triangle",.1,.16);
       if(fever) pts *= 2;
       game.score += pts;
 
+      if(!game.learned.some(function(st){return st.name===station.name;})) game.learned.push(station);
       var isNew = !collected[station.name];
       if(isNew){ collected[station.name] = true; game.newStations.push(station); }
+      saveProgress();
 
       card.classList.add("correct");
       card.insertAdjacentHTML("beforeend", "<span class='mark'>○</span>");
@@ -1071,6 +1207,10 @@ tone(1047,.18,"triangle",.1,.16);
     if(game.endAt) renderTimer(Math.max(0, game.endAt - Date.now()));
   }
   function updateRunStrip(){
+    if(game.learn){
+      $("run-strip").textContent = "📖 まなぶモード · 学んだ駅 " + game.correct + "駅 · 集めた駅 " + collectedCount() + "/" + STATIONS.length;
+      return;
+    }
     $("run-strip").textContent =
       "正解 " + game.correct + "駅 · 集めた駅 " + collectedCount() + "/" + STATIONS.length +
       (game.combo>=10 ? " · 🔥FEVER中！得点2倍" : " · 5コンボで +3秒ボーナス！");
@@ -1118,6 +1258,7 @@ if(k<1) requestAnimationFrame(frame);
  var isRecord = game.score > best;
 if(isRecord) best = game.score;
 if(game.correct > bestCorrect) bestCorrect = game.correct;
+saveProgress();
 if(!playedToday){ playedToday = true; streakDays += 1;}
 
     $("result-title").textContent = title;
@@ -1146,6 +1287,23 @@ countUp($("final-score"), game.score);
       "コレクション " + collectedCount() + " / " + STATIONS.length + " 駅。" +
       (collectedCount()>=STATIONS.length ? "全部集めた！すごい🎉" : "あと " + (STATIONS.length-collectedCount()) + " 駅でコンプリート！");
 
+    var learnedList = $("learned-list"); learnedList.innerHTML = "";
+    if(game.learned && game.learned.length){
+      game.learned.forEach(function(st){
+        var div=document.createElement("div"); div.className="learned-card";
+        div.style.setProperty("--band", st.color);
+        var b=document.createElement("b"); b.textContent=st.name+"（"+st.kana+"）";
+        var meta=document.createElement("span"); meta.className="meta";
+        meta.textContent=st.pref+" · "+st.line;
+        var fact=document.createElement("p"); fact.textContent=st.fact||"";
+        div.appendChild(b); div.appendChild(meta); div.appendChild(fact);
+        learnedList.appendChild(div);
+      });
+    }else{
+      learnedList.innerHTML="<p>今回はまだなし。まなぶモードでゆっくり覚えよう📖</p>";
+    }
+    $("result-progress-label").textContent = collectedCount() + " / " + STATIONS.length;
+    $("result-progress-fill").style.width = Math.round(collectedCount()/STATIONS.length*100) + "%";
  $("result-streak-msg").textContent =
 "🔥 " + streakDays + "日連続！今日のスタンプ完了。明日も遊んで記録をのばそう。";
 $("result-mission-msg").innerHTML = game.correct >= MISSION
@@ -1246,6 +1404,11 @@ if(document.hidden) pauseGame();
 
 /* ---------------- buttons ---------------- */
   $("start-btn").addEventListener("click", startGame);
+  $("learn-btn").addEventListener("click", startLearn);
+  $("learn-next-btn").addEventListener("click", function(){
+    if(!game || !game.learn || game.finished) return;
+    ensureAudio(); $("learn-card").hidden=true; nextRound();
+  });
   $("replay-btn").addEventListener("click", startGame);
   $("home-btn").addEventListener("click", function(){ renderHome(); show("home"); });
  $("quit-btn").addEventListener("click", quitToHome);

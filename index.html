@@ -444,6 +444,23 @@ padding:22px 22px 18px; text-align:center; width:min(330px,88vw); box-shadow:var
 .learn-card .lc-meta{font-weight:800;color:var(--ink-soft);font-size:13px;margin-top:2px}
 .learn-card p{font-weight:700;line-height:1.65;margin:8px 0 0;color:var(--ink);overflow-wrap:anywhere}
 .learn-card .big-btn{font-size:21px;padding:11px 16px}
+/* ---------- v3 train + English + local cards ---------- */
+.train-track{position:relative;height:44px;margin:2px auto 0;max-width:420px;overflow:hidden}
+.train-track::after{content:"";position:absolute;left:0;right:0;bottom:8px;border-bottom:4px dashed rgba(23,50,79,.35)}
+.train-runner{position:absolute;bottom:10px;left:0;font-size:30px;line-height:1;animation:train-run 7s linear infinite;will-change:transform}
+.train-runner .puff{font-size:15px;vertical-align:top;opacity:.75}
+@keyframes train-run{0%{transform:translateX(-70px) scaleX(-1)}48%{transform:translateX(min(86vw,380px)) scaleX(-1)}52%{transform:translateX(min(86vw,380px)) scaleX(1)}100%{transform:translateX(-70px) scaleX(1)}}
+@media (prefers-reduced-motion: reduce){.train-runner{animation:none;left:45%}}
+.fact-en{font-size:12.5px!important;font-weight:700;color:var(--ink-soft);line-height:1.55}
+.local-card{margin:12px auto 2px;max-width:360px;border-radius:18px;padding:14px 12px 11px;color:#fff;text-align:center;background:linear-gradient(150deg,var(--band,#0072bc),color-mix(in srgb,var(--band,#0072bc) 55%,#ffb84d));box-shadow:var(--shadow);overflow-wrap:anywhere}
+.local-card .lc-emoji{font-size:52px;line-height:1.15;display:block;filter:drop-shadow(0 3px 0 rgba(0,0,0,.18))}
+.local-card .lc-spot{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:19px;margin-top:2px}
+.local-card .lc-spot-en{font-size:12.5px;font-weight:800;opacity:.92}
+.local-card .lc-go{font-size:12px;font-weight:900;margin-top:5px;background:rgba(255,255,255,.25);border-radius:999px;padding:2px 10px;display:inline-block}
+.learned-card .local-mini{display:flex;align-items:center;gap:9px;margin-top:7px;border-radius:12px;padding:6px 10px;color:#fff;background:linear-gradient(120deg,var(--band,#0072bc),color-mix(in srgb,var(--band,#0072bc) 55%,#ffb84d));overflow-wrap:anywhere}
+.learned-card .local-mini .lm-emoji{font-size:27px;line-height:1}
+.learned-card .local-mini b{font-size:14.5px}
+.learned-card .local-mini small{display:block;font-size:11.5px;font-weight:800;opacity:.92}
 /* LINE MINI App endpoint build: players see only the game */
 .mode-toggle{display:none !important}
 #yt-kit,#line-notes{display:none !important}
@@ -456,7 +473,7 @@ html{background:#bfe8ff}
   <!-- ================= HOME ================= -->
   <section id="screen-home">
     <div class="toprow">
-      <span class="streak-pill"><span class="flame" aria-hidden="true">🔥</span><span id="streak-label">3日連続</span><small>STREAK</small></span>
+      <span class="streak-pill"><span class="flame" aria-hidden="true">🔥</span><span id="streak-label">0日連続</span><small>STREAK</small></span>
  <button class="icon-btn" id="sound-btn" type="button" aria-label="音のオン・オフ">🔊</button>
 </div>
 
@@ -492,6 +509,7 @@ html{background:#bfe8ff}
       <div class="en">STATION TAP</div>
     </div>
 
+    <div class="train-track" aria-hidden="true"><span class="train-runner">🚃<span class="puff">💨</span></span></div>
     <p class="tagline"><span class="sec">60秒</span>！正しい駅をタップしよう🚃
  <small id="tagline-sub">友だちとスコア勝負！ Find the station, tap it fast!</small>
     </p>
@@ -578,7 +596,7 @@ html{background:#bfe8ff}
 </div>
 </div>
 
-<details class="notes" id="line-notes">
+<details class="notes" id="line-notes" hidden>
       <summary>開発メモ · Prototype notes（収益化はあとで）</summary>
       <div class="panel" style="margin-top:0">
         <ul>
@@ -628,7 +646,14 @@ html{background:#bfe8ff}
     <div class="learn-card" id="learn-card" hidden>
       <div class="lc-title" id="learn-card-title">梅田</div>
       <div class="lc-meta" id="learn-card-meta"></div>
+      <div class="local-card" id="learn-local-card">
+        <span class="lc-emoji" id="learn-local-emoji">🚃</span>
+        <div class="lc-spot" id="learn-local-spot"></div>
+        <div class="lc-spot-en" id="learn-local-spot-en"></div>
+        <span class="lc-go">行きたい！ I want to go!</span>
+      </div>
       <p id="learn-card-fact"></p>
+      <p class="fact-en" id="learn-card-fact-en"></p>
       <button class="big-btn blue" id="learn-next-btn" type="button">つぎの駅へ<small>NEXT STATION</small></button>
     </div>
     <p class="run-strip" id="run-strip">正解 0駅 · 5コンボで +3秒ボーナス！</p>
@@ -678,7 +703,7 @@ html{background:#bfe8ff}
 
     <div class="panel">
       <h2>今日のスタンプ<small>STREAK</small></h2>
- <p id="result-streak-msg">🔥 4日連続！明日も遊んで記録をのばそう。</p>
+ <p id="result-streak-msg">🔥 今日のスタンプ完了！明日も遊んで記録をのばそう。</p>
 <p class="mission-line" id="result-mission-msg"></p>
       <div class="week" id="result-week-row" aria-label="今週のスタンプ"></div>
     </div>
@@ -715,42 +740,42 @@ html{background:#bfe8ff}
 
   /* ---------------- data: 36 stations, 11 prefectures ---------------- */
   var STATIONS = [
-    {name:"梅田", kana:"うめだ", roma:"Umeda", pref:"大阪", line:"御堂筋線", color:"#e60012", fact:"大阪駅と地下でつながる大阪の中心。阪急・阪神も集まるよ。"},
-    {name:"難波", kana:"なんば", roma:"Namba", pref:"大阪", line:"御堂筋線", color:"#e60012", fact:"道頓堀や心斎橋へ歩ける、食い倒れの街の玄関口。"},
-    {name:"天王寺", kana:"てんのうじ", roma:"Tennoji", pref:"大阪", line:"御堂筋線", color:"#e60012", fact:"あべのハルカスの足元。通天閣へも近いよ。"},
-    {name:"新大阪", kana:"しんおおさか", roma:"Shin-Osaka", pref:"大阪", line:"御堂筋線", color:"#e60012", fact:"新幹線が止まる大阪の玄関口。東京まで約2時間半。"},
-    {name:"心斎橋", kana:"しんさいばし", roma:"Shinsaibashi", pref:"大阪", line:"御堂筋線", color:"#e60012", fact:"心斎橋筋商店街と道頓堀に近い、買い物の街。"},
-    {name:"京橋", kana:"きょうばし", roma:"Kyobashi", pref:"大阪", line:"大阪環状線", color:"#dd7a00", fact:"大阪城公園に近い、環状線と京阪の乗り換え駅。"},
-    {name:"鶴橋", kana:"つるはし", roma:"Tsuruhashi", pref:"大阪", line:"大阪環状線", color:"#dd7a00", fact:"焼肉と韓国料理のお店が多い駅前が有名。"},
-    {name:"天満", kana:"てんま", roma:"Temma", pref:"大阪", line:"大阪環状線", color:"#dd7a00", fact:"日本一長い商店街、天神橋筋商店街の近く。"},
-    {name:"新宿", kana:"しんじゅく", roma:"Shinjuku", pref:"東京", line:"山手線", color:"#5da130", fact:"世界でも利用者が多い駅。都庁や歌舞伎町が近いよ。"},
-    {name:"渋谷", kana:"しぶや", roma:"Shibuya", pref:"東京", line:"山手線", color:"#5da130", fact:"スクランブル交差点とハチ公像が駅前にあるよ。"},
-    {name:"池袋", kana:"いけぶくろ", roma:"Ikebukuro", pref:"東京", line:"山手線", color:"#5da130", fact:"サンシャインシティやアニメのお店が多い街。"},
-    {name:"上野", kana:"うえの", roma:"Ueno", pref:"東京", line:"山手線", color:"#5da130", fact:"上野動物園と博物館・美術館が集まる文化の街。"},
-    {name:"品川", kana:"しながわ", roma:"Shinagawa", pref:"東京", line:"山手線", color:"#5da130", fact:"新幹線も止まる駅。羽田空港へ京急で一本。"},
-    {name:"秋葉原", kana:"あきはばら", roma:"Akihabara", pref:"東京", line:"山手線", color:"#5da130", fact:"電気街とアニメ・ゲームのお店が集まる街。"},
-    {name:"浅草", kana:"あさくさ", roma:"Asakusa", pref:"東京", line:"銀座線", color:"#dd7a00", fact:"浅草寺と雷門へ歩いてすぐ。銀座線の始発駅。"},
-    {name:"銀座", kana:"ぎんざ", roma:"Ginza", pref:"東京", line:"銀座線", color:"#dd7a00", fact:"高級ブランド店が並ぶ買い物の街。和光の時計塔が目印。"},
-    {name:"京都", kana:"きょうと", roma:"Kyoto", pref:"京都", line:"JR京都線", color:"#0072bc", fact:"京都駅ビルは巨大なガラスの建物。新幹線も止まるよ。"},
-    {name:"四条", kana:"しじょう", roma:"Shijo", pref:"京都", line:"烏丸線", color:"#009944", fact:"京都の繁華街。四条河原町や錦市場に近いよ。"},
-    {name:"嵐山", kana:"あらしやま", roma:"Arashiyama", pref:"京都", line:"嵐電", color:"#7b4ba8", fact:"渡月橋と竹林の小径が有名な観光地。"},
-    {name:"伏見稲荷", kana:"ふしみいなり", roma:"Fushimi-Inari", pref:"京都", line:"JR奈良線", color:"#a65a2e", fact:"千本鳥居で知られる伏見稲荷大社の最寄り駅。"},
-    {name:"神戸三宮", kana:"こうべさんのみや", roma:"Kobe-Sannomiya", pref:"兵庫", line:"阪急神戸線", color:"#6b1f2a", fact:"神戸の中心。北野異人館や南京町へ行きやすいよ。"},
-    {name:"元町", kana:"もとまち", roma:"Motomachi", pref:"兵庫", line:"JR神戸線", color:"#0072bc", fact:"南京町（中華街）と旧居留地に近い駅。"},
-    {name:"宝塚", kana:"たからづか", roma:"Takarazuka", pref:"兵庫", line:"阪急宝塚線", color:"#6b1f2a", fact:"宝塚歌劇の劇場がある街。手塚治虫記念館も近いよ。"},
-    {name:"姫路", kana:"ひめじ", roma:"Himeji", pref:"兵庫", line:"JR神戸線", color:"#0072bc", fact:"世界遺産・姫路城の最寄り駅。白いお城が見えるよ。"},
-    {name:"奈良", kana:"なら", roma:"Nara", pref:"奈良", line:"JR大和路線", color:"#d63d82", fact:"奈良公園と東大寺へ向かう玄関口の一つ。鹿に会えるよ。"},
-    {name:"近鉄奈良", kana:"きんてつなら", roma:"Kintetsu-Nara", pref:"奈良", line:"近鉄奈良線", color:"#e60012", fact:"奈良公園に近く、東大寺や興福寺へ歩きやすいよ。"},
-    {name:"名古屋", kana:"なごや", roma:"Nagoya", pref:"愛知", line:"JR東海道線", color:"#dd7a00", fact:"きしめんや味噌カツなど名古屋めしの玄関口。新幹線も止まるよ。"},
-    {name:"栄", kana:"さかえ", roma:"Sakae", pref:"愛知", line:"東山線", color:"#c98a00", fact:"テレビ塔（中部電力 MIRAI TOWER）がある名古屋の繁華街。"},
-    {name:"博多", kana:"はかた", roma:"Hakata", pref:"福岡", line:"JR鹿児島線", color:"#e60012", fact:"とんこつラーメンと屋台の街・福岡の玄関口。新幹線も止まるよ。"},
-    {name:"天神", kana:"てんじん", roma:"Tenjin", pref:"福岡", line:"空港線", color:"#dd7a00", fact:"福岡の買い物中心地。屋台や中洲にも近いよ。"},
-    {name:"札幌", kana:"さっぽろ", roma:"Sapporo", pref:"北海道", line:"JR函館線", color:"#0099a8", fact:"札幌駅直結の展望室から街を見渡せる。雪まつりの街。"},
-    {name:"小樽", kana:"おたる", roma:"Otaru", pref:"北海道", line:"JR函館線", color:"#0099a8", fact:"運河とガラス・オルゴールの店が並ぶ港町。"},
-    {name:"横浜", kana:"よこはま", roma:"Yokohama", pref:"神奈川", line:"JR東海道線", color:"#dd7a00", fact:"みなとみらいや中華街へ行きやすい、港の街の玄関口。"},
-    {name:"鎌倉", kana:"かまくら", roma:"Kamakura", pref:"神奈川", line:"JR横須賀線", color:"#0072bc", fact:"鶴岡八幡宮や大仏で知られる古都の玄関口。"},
-    {name:"仙台", kana:"せんだい", roma:"Sendai", pref:"宮城", line:"JR東北線", color:"#009944", fact:"牛タンと七夕まつりで知られる、東北最大の都市の玄関口。"},
-    {name:"広島", kana:"ひろしま", roma:"Hiroshima", pref:"広島", line:"JR山陽線", color:"#0072bc", fact:"お好み焼きの街。原爆ドームや宮島への玄関口。"}
+    {name:"梅田", kana:"うめだ", roma:"Umeda", pref:"大阪", line:"御堂筋線", color:"#e60012", fact:"大阪駅と地下でつながる大阪の中心。阪急・阪神も集まるよ。", factEn:"The center of Osaka, connected underground to Osaka Station. Hankyu and Hanshin lines meet here too.", emoji:"🏙️", spot:"梅田スカイビル", spotEn:"Umeda Sky Building"},
+    {name:"難波", kana:"なんば", roma:"Namba", pref:"大阪", line:"御堂筋線", color:"#e60012", fact:"道頓堀や心斎橋へ歩ける、食い倒れの街の玄関口。", factEn:"Gateway to Dotonbori and Shinsaibashi, Osaka's famous food district.", emoji:"🦀", spot:"道頓堀", spotEn:"Dotonbori"},
+    {name:"天王寺", kana:"てんのうじ", roma:"Tennoji", pref:"大阪", line:"御堂筋線", color:"#e60012", fact:"あべのハルカスの足元。通天閣へも近いよ。", factEn:"At the foot of Abeno Harukas, close to Tsutenkaku tower.", emoji:"🏢", spot:"あべのハルカス", spotEn:"Abeno Harukas"},
+    {name:"新大阪", kana:"しんおおさか", roma:"Shin-Osaka", pref:"大阪", line:"御堂筋線", color:"#e60012", fact:"新幹線が止まる大阪の玄関口。東京まで約2時間半。", factEn:"Osaka's Shinkansen gateway. About 2.5 hours to Tokyo.", emoji:"🚄", spot:"新幹線", spotEn:"Shinkansen"},
+    {name:"心斎橋", kana:"しんさいばし", roma:"Shinsaibashi", pref:"大阪", line:"御堂筋線", color:"#e60012", fact:"心斎橋筋商店街と道頓堀に近い、買い物の街。", factEn:"A shopping district near Shinsaibashi-suji arcade and Dotonbori.", emoji:"🛍️", spot:"心斎橋筋商店街", spotEn:"Shinsaibashi Shopping Street"},
+    {name:"京橋", kana:"きょうばし", roma:"Kyobashi", pref:"大阪", line:"大阪環状線", color:"#dd7a00", fact:"大阪城公園に近い、環状線と京阪の乗り換え駅。", factEn:"Close to Osaka Castle Park, a transfer station for the Loop and Keihan lines.", emoji:"🏯", spot:"大阪城", spotEn:"Osaka Castle"},
+    {name:"鶴橋", kana:"つるはし", roma:"Tsuruhashi", pref:"大阪", line:"大阪環状線", color:"#dd7a00", fact:"焼肉と韓国料理のお店が多い駅前が有名。", factEn:"Famous for yakiniku and Korean restaurants around the station.", emoji:"🥩", spot:"焼肉・韓国料理", spotEn:"Yakiniku & Korean food"},
+    {name:"天満", kana:"てんま", roma:"Temma", pref:"大阪", line:"大阪環状線", color:"#dd7a00", fact:"日本一長い商店街、天神橋筋商店街の近く。", factEn:"Near Japan's longest shopping street, Tenjinbashisuji.", emoji:"🏮", spot:"天神橋筋商店街", spotEn:"Tenjinbashisuji Shopping Street"},
+    {name:"新宿", kana:"しんじゅく", roma:"Shinjuku", pref:"東京", line:"山手線", color:"#5da130", fact:"世界でも利用者が多い駅。都庁や歌舞伎町が近いよ。", factEn:"One of the world's busiest stations, near the Tokyo Metropolitan Government Building and Kabukicho.", emoji:"🌆", spot:"都庁・歌舞伎町", spotEn:"Tokyo Gov. Building & Kabukicho"},
+    {name:"渋谷", kana:"しぶや", roma:"Shibuya", pref:"東京", line:"山手線", color:"#5da130", fact:"スクランブル交差点とハチ公像が駅前にあるよ。", factEn:"The Scramble Crossing and Hachiko statue are right outside.", emoji:"🐕", spot:"スクランブル交差点・ハチ公", spotEn:"Scramble Crossing & Hachiko"},
+    {name:"池袋", kana:"いけぶくろ", roma:"Ikebukuro", pref:"東京", line:"山手線", color:"#5da130", fact:"サンシャインシティやアニメのお店が多い街。", factEn:"Home to Sunshine City and many anime shops.", emoji:"🦉", spot:"サンシャインシティ", spotEn:"Sunshine City"},
+    {name:"上野", kana:"うえの", roma:"Ueno", pref:"東京", line:"山手線", color:"#5da130", fact:"上野動物園と博物館・美術館が集まる文化の街。", factEn:"A culture district with Ueno Zoo, museums and art galleries.", emoji:"🐼", spot:"上野動物園", spotEn:"Ueno Zoo"},
+    {name:"品川", kana:"しながわ", roma:"Shinagawa", pref:"東京", line:"山手線", color:"#5da130", fact:"新幹線も止まる駅。羽田空港へ京急で一本。", factEn:"Shinkansen stop with a direct Keikyu train to Haneda Airport.", emoji:"✈️", spot:"羽田空港へ一本", spotEn:"Direct to Haneda Airport"},
+    {name:"秋葉原", kana:"あきはばら", roma:"Akihabara", pref:"東京", line:"山手線", color:"#5da130", fact:"電気街とアニメ・ゲームのお店が集まる街。", factEn:"Electric Town, full of anime and game shops.", emoji:"🎮", spot:"電気街・アニメ", spotEn:"Electric Town & Anime"},
+    {name:"浅草", kana:"あさくさ", roma:"Asakusa", pref:"東京", line:"銀座線", color:"#dd7a00", fact:"浅草寺と雷門へ歩いてすぐ。銀座線の始発駅。", factEn:"A short walk to Senso-ji Temple and Kaminarimon Gate. Start of the Ginza Line.", emoji:"🏮", spot:"雷門・浅草寺", spotEn:"Kaminarimon & Senso-ji"},
+    {name:"銀座", kana:"ぎんざ", roma:"Ginza", pref:"東京", line:"銀座線", color:"#dd7a00", fact:"高級ブランド店が並ぶ買い物の街。和光の時計塔が目印。", factEn:"Luxury shopping district, marked by the Wako clock tower.", emoji:"🕰️", spot:"和光の時計塔", spotEn:"Wako Clock Tower"},
+    {name:"京都", kana:"きょうと", roma:"Kyoto", pref:"京都", line:"JR京都線", color:"#0072bc", fact:"京都駅ビルは巨大なガラスの建物。新幹線も止まるよ。", factEn:"The huge glass Kyoto Station Building. Shinkansen stops here.", emoji:"⛩️", spot:"京都駅ビル", spotEn:"Kyoto Station Building"},
+    {name:"四条", kana:"しじょう", roma:"Shijo", pref:"京都", line:"烏丸線", color:"#009944", fact:"京都の繁華街。四条河原町や錦市場に近いよ。", factEn:"Downtown Kyoto, close to Shijo-Kawaramachi and Nishiki Market.", emoji:"🍡", spot:"錦市場", spotEn:"Nishiki Market"},
+    {name:"嵐山", kana:"あらしやま", roma:"Arashiyama", pref:"京都", line:"嵐電", color:"#7b4ba8", fact:"渡月橋と竹林の小径が有名な観光地。", factEn:"Famous sightseeing area with Togetsukyo Bridge and the bamboo grove.", emoji:"🎋", spot:"渡月橋・竹林", spotEn:"Togetsukyo Bridge & Bamboo Grove"},
+    {name:"伏見稲荷", kana:"ふしみいなり", roma:"Fushimi-Inari", pref:"京都", line:"JR奈良線", color:"#a65a2e", fact:"千本鳥居で知られる伏見稲荷大社の最寄り駅。", factEn:"Nearest station to Fushimi Inari Shrine, famous for its thousand torii gates.", emoji:"⛩️", spot:"千本鳥居", spotEn:"Thousand Torii Gates"},
+    {name:"神戸三宮", kana:"こうべさんのみや", roma:"Kobe-Sannomiya", pref:"兵庫", line:"阪急神戸線", color:"#6b1f2a", fact:"神戸の中心。北野異人館や南京町へ行きやすいよ。", factEn:"Center of Kobe, handy for Kitano foreign houses and Nankinmachi Chinatown.", emoji:"⚓", spot:"北野異人館・南京町", spotEn:"Kitano & Nankinmachi"},
+    {name:"元町", kana:"もとまち", roma:"Motomachi", pref:"兵庫", line:"JR神戸線", color:"#0072bc", fact:"南京町（中華街）と旧居留地に近い駅。", factEn:"Close to Nankinmachi Chinatown and the old foreign settlement.", emoji:"🥟", spot:"南京町（中華街）", spotEn:"Nankinmachi Chinatown"},
+    {name:"宝塚", kana:"たからづか", roma:"Takarazuka", pref:"兵庫", line:"阪急宝塚線", color:"#6b1f2a", fact:"宝塚歌劇の劇場がある街。手塚治虫記念館も近いよ。", factEn:"Home of the Takarazuka Revue theater and the Osamu Tezuka museum.", emoji:"🎭", spot:"宝塚歌劇", spotEn:"Takarazuka Revue"},
+    {name:"姫路", kana:"ひめじ", roma:"Himeji", pref:"兵庫", line:"JR神戸線", color:"#0072bc", fact:"世界遺産・姫路城の最寄り駅。白いお城が見えるよ。", factEn:"Nearest station to World Heritage Himeji Castle. You can see the white castle.", emoji:"🏯", spot:"姫路城", spotEn:"Himeji Castle"},
+    {name:"奈良", kana:"なら", roma:"Nara", pref:"奈良", line:"JR大和路線", color:"#d63d82", fact:"奈良公園と東大寺へ向かう玄関口の一つ。鹿に会えるよ。", factEn:"A gateway to Nara Park and Todai-ji Temple. You can meet the deer.", emoji:"🦌", spot:"奈良公園・鹿", spotEn:"Nara Park & Deer"},
+    {name:"近鉄奈良", kana:"きんてつなら", roma:"Kintetsu-Nara", pref:"奈良", line:"近鉄奈良線", color:"#e60012", fact:"奈良公園に近く、東大寺や興福寺へ歩きやすいよ。", factEn:"Close to Nara Park, an easy walk to Todai-ji and Kofuku-ji temples.", emoji:"🦌", spot:"東大寺・興福寺", spotEn:"Todai-ji & Kofuku-ji"},
+    {name:"名古屋", kana:"なごや", roma:"Nagoya", pref:"愛知", line:"JR東海道線", color:"#dd7a00", fact:"きしめんや味噌カツなど名古屋めしの玄関口。新幹線も止まるよ。", factEn:"Gateway to Nagoya food like kishimen noodles and miso katsu. Shinkansen stops here.", emoji:"🍜", spot:"きしめん・味噌カツ", spotEn:"Kishimen & Miso Katsu"},
+    {name:"栄", kana:"さかえ", roma:"Sakae", pref:"愛知", line:"東山線", color:"#c98a00", fact:"テレビ塔（中部電力 MIRAI TOWER）がある名古屋の繁華街。", factEn:"Downtown Nagoya, home to the TV Tower (Chubu Electric MIRAI TOWER).", emoji:"🗼", spot:"テレビ塔", spotEn:"TV Tower (MIRAI TOWER)"},
+    {name:"博多", kana:"はかた", roma:"Hakata", pref:"福岡", line:"JR鹿児島線", color:"#e60012", fact:"とんこつラーメンと屋台の街・福岡の玄関口。新幹線も止まるよ。", factEn:"Gateway to Fukuoka, city of tonkotsu ramen and food stalls. Shinkansen stops here.", emoji:"🍜", spot:"とんこつラーメン・屋台", spotEn:"Tonkotsu Ramen & Food Stalls"},
+    {name:"天神", kana:"てんじん", roma:"Tenjin", pref:"福岡", line:"空港線", color:"#dd7a00", fact:"福岡の買い物中心地。屋台や中洲にも近いよ。", factEn:"Fukuoka's shopping center, close to food stalls and Nakasu.", emoji:"🛍️", spot:"屋台・中洲", spotEn:"Food Stalls & Nakasu"},
+    {name:"札幌", kana:"さっぽろ", roma:"Sapporo", pref:"北海道", line:"JR函館線", color:"#0099a8", fact:"札幌駅直結の展望室から街を見渡せる。雪まつりの街。", factEn:"See the city from the station observatory. Home of the Snow Festival.", emoji:"❄️", spot:"雪まつり", spotEn:"Snow Festival"},
+    {name:"小樽", kana:"おたる", roma:"Otaru", pref:"北海道", line:"JR函館線", color:"#0099a8", fact:"運河とガラス・オルゴールの店が並ぶ港町。", factEn:"A port town with a canal, glass shops and music box shops.", emoji:"🌊", spot:"小樽運河", spotEn:"Otaru Canal"},
+    {name:"横浜", kana:"よこはま", roma:"Yokohama", pref:"神奈川", line:"JR東海道線", color:"#dd7a00", fact:"みなとみらいや中華街へ行きやすい、港の街の玄関口。", factEn:"Gateway to the port city, handy for Minato Mirai and Chinatown.", emoji:"🎡", spot:"みなとみらい・中華街", spotEn:"Minato Mirai & Chinatown"},
+    {name:"鎌倉", kana:"かまくら", roma:"Kamakura", pref:"神奈川", line:"JR横須賀線", color:"#0072bc", fact:"鶴岡八幡宮や大仏で知られる古都の玄関口。", factEn:"Gateway to the old capital, known for Tsurugaoka Hachimangu and the Great Buddha.", emoji:"🪷", spot:"大仏・鶴岡八幡宮", spotEn:"Great Buddha & Tsurugaoka Hachimangu"},
+    {name:"仙台", kana:"せんだい", roma:"Sendai", pref:"宮城", line:"JR東北線", color:"#009944", fact:"牛タンと七夕まつりで知られる、東北最大の都市の玄関口。", factEn:"Gateway to Tohoku's biggest city, known for beef tongue and the Tanabata Festival.", emoji:"🥩", spot:"牛タン・七夕まつり", spotEn:"Beef Tongue & Tanabata Festival"},
+    {name:"広島", kana:"ひろしま", roma:"Hiroshima", pref:"広島", line:"JR山陽線", color:"#0072bc", fact:"お好み焼きの街。原爆ドームや宮島への玄関口。", factEn:"City of okonomiyaki, gateway to the Atomic Bomb Dome and Miyajima.", emoji:"🦪", spot:"お好み焼き・宮島", spotEn:"Okonomiyaki & Miyajima"}
   ];
   var PREF_COLORS = {"大阪":"#e60012","東京":"#5da130","京都":"#7b4ba8","兵庫":"#0072bc","奈良":"#d63d82","愛知":"#dd7a00","福岡":"#0099a8","北海道":"#1f8fc4","神奈川":"#009944","宮城":"#a65a2e","広島":"#d63d82"};
   var PREFS = [];
@@ -770,15 +795,24 @@ html{background:#bfe8ff}
   (saved.collected || []).forEach(function(name){
     if(STATIONS.some(function(st){ return st.name===name; })) collected[name]=true;
   });
+  function dateKey(d){
+    return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  }
+  var todayKey = dateKey(new Date());
+  var yesterdayKey = dateKey(new Date(Date.now()-86400000));
+  var streakDays = (saved.lastPlayed===todayKey || saved.lastPlayed===yesterdayKey) ? (saved.streakDays||0) : 0;
+  var playedToday = saved.lastPlayed===todayKey;
+  var playedDates = Array.isArray(saved.playedDates) ? saved.playedDates.slice(-14) : (playedToday ? [todayKey] : []);
+  var todayBest = saved.todayDate===todayKey ? (saved.todayBest||0) : 0;
   function saveProgress(){
     try{
       if(window.localStorage) localStorage.setItem(SAVE_KEY, JSON.stringify({
-        collected:Object.keys(collected), best:best, bestCorrect:bestCorrect
+        collected:Object.keys(collected), best:best, bestCorrect:bestCorrect,
+        streakDays:streakDays, lastPlayed:playedToday?todayKey:(saved.lastPlayed||null),
+        playedDates:playedDates, todayDate:todayKey, todayBest:todayBest
       }));
     }catch(e){ /* private mode etc: keep playing in-memory */ }
   }
- var streakDays = 3; // mock daily streak
-var playedToday = false;
 var soundOn = true;
 var mode = "line"; // "line" | "youtube"
 var bestCorrect = saved.bestCorrect || 0;
@@ -877,11 +911,14 @@ var MISSION = 15; // daily mission: stations in one run
   var WEEK = ["月","火","水","木","金","土","日"];
   function renderWeek(el){
     el.innerHTML = "";
-    // mock: first 3 days done, 4th is today
+    var now = new Date();
+    var todayIdx = (now.getDay()+6)%7; // Monday = 0
+    var monday = new Date(now.getFullYear(), now.getMonth(), now.getDate()-todayIdx);
     WEEK.forEach(function(d, i){
       var div = document.createElement("div");
-      var isDone = i < 3 || (i===3 && playedToday);
-      var isToday = i===3 && !playedToday;
+      var dayKey = dateKey(new Date(monday.getFullYear(), monday.getMonth(), monday.getDate()+i));
+      var isDone = playedDates.indexOf(dayKey)>=0;
+      var isToday = i===todayIdx && !playedToday;
       div.className = "day" + (isDone ? " done" : "") + (isToday ? " today" : "");
       div.innerHTML = "<span>"+d+"</span><div class='dot'>"+(isDone ? "🚃" : (isToday ? "今日" : ""))+"</div>";
       if(isToday) div.querySelector(".dot").style.fontSize = "12px";
@@ -908,9 +945,9 @@ var MISSION = 15; // daily mission: stations in one run
     $("streak-msg").textContent = playedToday
       ? "今日のスタンプ完了！明日も遊んで " + (streakDays+1) + "日連続を目指そう。"
       : "今日も1回遊んで、スタンプを押そう！";
- $("mission-msg").innerHTML = bestCorrect >= MISSION
-? "🎯 今日のミッション完了！<span class='done-mark'>✓ " + bestCorrect + "駅</span> すごい！"
-: "🎯 今日のミッション：1回で" + MISSION + "駅当てよう（今の最高 " + bestCorrect + "駅）";
+ $("mission-msg").innerHTML = todayBest >= MISSION
+? "🎯 今日のミッション完了！<span class='done-mark'>✓ " + todayBest + "駅</span> すごい！"
+: "🎯 今日のミッション：1回で" + MISSION + "駅当てよう（今日の最高 " + todayBest + "駅）";
 renderWeek($("week-row"));
 renderStamps();
 var osakaTotal = STATIONS.filter(function(st){return st.pref==="大阪";}).length;
@@ -1002,6 +1039,11 @@ show("game");
     $("learn-card-title").textContent = (isNew ? "🎉 新しいスタンプ！ " : "✓ ") + station.name + "（" + station.kana + "）";
     $("learn-card-meta").textContent = station.pref + " · " + station.line + " · 集めた駅 " + collectedCount() + "/" + STATIONS.length;
     $("learn-card-fact").textContent = station.fact || "";
+    $("learn-card-fact-en").textContent = station.factEn || "";
+    $("learn-local-card").style.setProperty("--band", station.color);
+    $("learn-local-emoji").textContent = station.emoji || "🚃";
+    $("learn-local-spot").textContent = station.spot || station.name;
+    $("learn-local-spot-en").textContent = station.spotEn || station.roma || "";
     $("learn-card").hidden=false;
     $("learn-next-btn").focus({preventScroll:true});
   }
@@ -1258,8 +1300,9 @@ if(k<1) requestAnimationFrame(frame);
  var isRecord = game.score > best;
 if(isRecord) best = game.score;
 if(game.correct > bestCorrect) bestCorrect = game.correct;
+if(game.correct > todayBest) todayBest = game.correct;
+if(!playedToday){ playedToday = true; streakDays += 1; if(playedDates.indexOf(todayKey)<0) playedDates.push(todayKey); }
 saveProgress();
-if(!playedToday){ playedToday = true; streakDays += 1;}
 
     $("result-title").textContent = title;
  $("rank-badge").textContent = rankFor(game.score);
@@ -1296,7 +1339,15 @@ countUp($("final-score"), game.score);
         var meta=document.createElement("span"); meta.className="meta";
         meta.textContent=st.pref+" · "+st.line;
         var fact=document.createElement("p"); fact.textContent=st.fact||"";
-        div.appendChild(b); div.appendChild(meta); div.appendChild(fact);
+        var factEn=document.createElement("p"); factEn.className="fact-en"; factEn.textContent=st.factEn||"";
+        var mini=document.createElement("div"); mini.className="local-mini";
+        var lmEmoji=document.createElement("span"); lmEmoji.className="lm-emoji"; lmEmoji.textContent=st.emoji||"🚃";
+        var lmText=document.createElement("span");
+        var lmSpot=document.createElement("b"); lmSpot.textContent=st.spot||st.name;
+        var lmEn=document.createElement("small"); lmEn.textContent=(st.spotEn||st.roma||"")+" · 行きたい！";
+        lmText.appendChild(lmSpot); lmText.appendChild(lmEn);
+        mini.appendChild(lmEmoji); mini.appendChild(lmText);
+        div.appendChild(b); div.appendChild(meta); div.appendChild(mini); div.appendChild(fact); div.appendChild(factEn);
         learnedList.appendChild(div);
       });
     }else{

@@ -461,6 +461,26 @@ padding:22px 22px 18px; text-align:center; width:min(330px,88vw); box-shadow:var
 .learned-card .local-mini .lm-emoji{font-size:27px;line-height:1}
 .learned-card .local-mini b{font-size:14.5px}
 .learned-card .local-mini small{display:block;font-size:11.5px;font-weight:800;opacity:.92}
+/* ---------- v4 daily station + variants + stamp tiers ---------- */
+.daily-card{margin:10px auto 2px;max-width:380px;border-radius:18px;padding:14px 12px 12px;color:#fff;text-align:center;background:linear-gradient(150deg,var(--band,#0072bc),color-mix(in srgb,var(--band,#0072bc) 55%,#ffb84d));box-shadow:var(--shadow);overflow-wrap:anywhere}
+.daily-card.variant-christmas{background:linear-gradient(150deg,#0b6e3f,#c8102e 70%,#f5b301)}
+.daily-card.variant-evening{background:linear-gradient(150deg,#1b2a6b,#5b3a8e 65%,#f39800)}
+.daily-card.variant-christmas.variant-evening{background:linear-gradient(150deg,#123524,#7a1020 55%,#2a2a72)}
+.daily-card .dc-emoji{font-size:50px;line-height:1.15;display:block}
+.daily-card .dc-name{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:27px}
+.daily-card .dc-meta{font-size:13px;font-weight:800;opacity:.95}
+.daily-card .dc-spot{font-weight:900;font-size:16px;margin-top:4px}
+.daily-card .dc-badge{display:inline-block;background:rgba(255,255,255,.28);border-radius:999px;padding:2px 11px;font-size:12.5px;font-weight:900;margin:3px 2px 0}
+.daily-fact{font-weight:700;line-height:1.65;margin:9px 0 0;overflow-wrap:anywhere}
+.daily-btns{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
+.daily-btns .big-btn{font-size:18px;padding:10px 6px;margin:0}
+.daily-share{width:100%;margin-top:9px;border:2.5px solid var(--ink);background:#fff;border-radius:999px;padding:9px;font-weight:900;font-size:15px;cursor:pointer}
+.daily-share-preview{white-space:pre-wrap;text-align:left;background:#f4fbff;border:2px dashed #9fc6e2;border-radius:14px;padding:9px 12px;margin-top:9px;font-size:13.5px;font-weight:700;overflow-wrap:anywhere}
+.tier-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.tier-badge{border:2.5px solid #c9d8e4;background:#f4fbff;color:var(--ink-soft);border-radius:14px;padding:6px 10px;font-size:13px;font-weight:900}
+.tier-badge.got{border-color:#f5b301;background:linear-gradient(135deg,#fff7d6,#ffe9a8);color:var(--ink)}
+.cert-card{margin-top:10px;border:3px double #f5b301;background:linear-gradient(160deg,#fffdf2,#fff3c4);border-radius:16px;padding:12px;text-align:center;font-weight:900;overflow-wrap:anywhere}
+.cert-card .cert-big{font-size:34px;line-height:1.2}
 /* LINE MINI App endpoint build: players see only the game */
 .mode-toggle{display:none !important}
 #yt-kit,#line-notes{display:none !important}
@@ -528,6 +548,26 @@ html{background:#bfe8ff}
     <button class="big-btn" id="start-btn" type="button">出発！ あそぶ<small>START · 60 SECONDS</small></button>
     <button class="big-btn learn-btn" id="learn-btn" type="button">📖 まなぶモード<small>LEARN · NO TIMER</small></button>
 
+    <div class="panel" id="daily-panel">
+      <h2>今日の駅<small>DAILY STATION</small></h2>
+      <p>みんな同じ駅！今日の駅を当ててシェアしよう🚃</p>
+      <div class="daily-card" id="daily-card">
+        <span class="dc-emoji" id="daily-emoji">🚃</span>
+        <div class="dc-name" id="daily-name">駅</div>
+        <div class="dc-meta" id="daily-meta"></div>
+        <div class="dc-spot" id="daily-spot"></div>
+        <div id="daily-badges"></div>
+      </div>
+      <p class="daily-fact" id="daily-fact"></p>
+      <p class="fact-en" id="daily-fact-en"></p>
+      <div class="daily-btns">
+        <button class="big-btn" id="daily-play-btn" type="button">今日の駅であそぶ<small>PLAY · 60 SEC</small></button>
+        <button class="big-btn learn-btn" id="daily-learn-btn" type="button">📖 学ぶ<small>LEARN IT</small></button>
+      </div>
+      <button class="daily-share" id="daily-share-btn" type="button">📋 今日の駅をシェア用にコピー</button>
+      <div class="daily-share-preview" id="daily-share-preview" aria-label="シェア文プレビュー"></div>
+    </div>
+
     <div class="panel">
       <h2>今週のスタンプ<small>DAILY STREAK</small></h2>
  <p id="streak-msg">今日も1回遊んで、スタンプを押そう！</p>
@@ -544,6 +584,7 @@ html{background:#bfe8ff}
         <div class="cp-label" style="margin-top:8px"><span>大阪の駅</span><span id="home-osaka-label">0 / 8</span></div>
         <div class="cp-bar"><div class="cp-fill" id="home-osaka-fill"></div></div>
       </div>
+      <div class="tier-row" id="home-tiers" aria-label="スタンプラリー報酬"></div><div id="home-cert"></div>
       <div class="stamps" id="home-stamps"></div>
       <div class="stamp-book" id="home-stamp-book" aria-label="集めた駅スタンプ"></div>
     </div>
@@ -693,6 +734,7 @@ html{background:#bfe8ff}
         <div class="cp-label"><span>🚃 全駅コレクション</span><span id="result-progress-label">0 / 36</span></div>
         <div class="cp-bar"><div class="cp-fill" id="result-progress-fill"></div></div>
       </div>
+      <div class="tier-row" id="result-tiers" aria-label="スタンプラリー報酬"></div><div id="result-cert"></div>
     </div>
 
     <div class="panel" id="learned-panel">
@@ -804,12 +846,14 @@ html{background:#bfe8ff}
   var playedToday = saved.lastPlayed===todayKey;
   var playedDates = Array.isArray(saved.playedDates) ? saved.playedDates.slice(-14) : (playedToday ? [todayKey] : []);
   var todayBest = saved.todayDate===todayKey ? (saved.todayBest||0) : 0;
+  var variantStamps = {};
+  (Array.isArray(saved.variantStamps)?saved.variantStamps:[]).forEach(function(k){ variantStamps[k]=true; });
   function saveProgress(){
     try{
       if(window.localStorage) localStorage.setItem(SAVE_KEY, JSON.stringify({
         collected:Object.keys(collected), best:best, bestCorrect:bestCorrect,
         streakDays:streakDays, lastPlayed:playedToday?todayKey:(saved.lastPlayed||null),
-        playedDates:playedDates, todayDate:todayKey, todayBest:todayBest
+        playedDates:playedDates, todayDate:todayKey, todayBest:todayBest, variantStamps:Object.keys(variantStamps)
       }));
     }catch(e){ /* private mode etc: keep playing in-memory */ }
   }
@@ -817,6 +861,87 @@ var soundOn = true;
 var mode = "line"; // "line" | "youtube"
 var bestCorrect = saved.bestCorrect || 0;
 var MISSION = 15; // daily mission: stations in one run
+var LINE_LINK = "https://miniapp.line.me/2013275615-u6NFRdGE";
+function jstNow(){
+  var now = new Date();
+  return new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+}
+function dailyStation(){
+  var j = jstNow();
+  var seed = j.getFullYear()*372 + (j.getMonth()+1)*31 + j.getDate();
+  return STATIONS[(seed*7 + 13) % STATIONS.length];
+}
+function dailyVariants(){
+  var j = jstNow(), out = [];
+  if(j.getMonth()===11 && j.getDate()>=20 && j.getDate()<=26) out.push("christmas");
+  if(j.getHours()>=17) out.push("evening");
+  return out;
+}
+function variantLabel(v){ return v==="christmas" ? "🎄 クリスマス" : "🌙 夜の駅"; }
+function awardVariantStamps(station){
+  if(!station || station.name !== dailyStation().name) return;
+  var fresh = [];
+  dailyVariants().forEach(function(v){
+    var key = v + ":" + station.name;
+    if(!variantStamps[key]){ variantStamps[key]=true; fresh.push(variantLabel(v)); }
+  });
+  if(fresh.length){
+    saveProgress();
+    setTimeout(function(){ toast("✨ 限定スタンプGET！ " + fresh.join(" ") + " " + station.name); }, 350);
+  }
+}
+function dailyShareText(){
+  var st = dailyStation(), j = jstNow();
+  var got = !!collected[st.name];
+  var vars = dailyVariants();
+  var grid = got ? "🟩🚃🟩" : "⬜🚃⬜";
+  var badge = vars.length ? " " + vars.map(variantLabel).join(" ") : "";
+  return "駅タップ 今日の駅 🚃 " + (j.getMonth()+1) + "/" + j.getDate() + badge + "\n" +
+    grid + "\n" +
+    "今日の駅は「" + st.name + "」" + (got ? " スタンプGET！✓" : " 当てられる？") + "\n" +
+    "みんな同じ駅だよ。挑戦してね！\n" + LINE_LINK;
+}
+var TIERS = [[8,"🥉 8駅"],[18,"🥈 18駅"],[36,"🏆 36駅コンプリート"]];
+function renderTiers(rowEl, certEl){
+  if(!rowEl) return;
+  var n = collectedCount();
+  rowEl.innerHTML = "";
+  TIERS.forEach(function(t){
+    var d = document.createElement("span");
+    d.className = "tier-badge" + (n>=t[0] ? " got" : "");
+    d.textContent = (n>=t[0] ? "✓ " : "") + t[1] + (n>=t[0] ? " 達成！" : "（あと" + (t[0]-n) + "）");
+    rowEl.appendChild(d);
+  });
+  if(certEl){
+    certEl.innerHTML = n>=36
+      ? "<div class='cert-card'><div class='cert-big'>🏆🚃🎉</div>駅タップ 全36駅コンプリート証明書<br><small>STATION TAP COMPLETE · Erick (@MikeSun88)</small></div>"
+      : (n>=18 ? "<div class='cert-card'>🥈 スタンプラリー 18駅達成！あと" + (36-n) + "駅でコンプリート証明書🏆</div>"
+               : (n>=8 ? "<div class='cert-card'>🥉 スタンプラリー 8駅達成！つぎは18駅🥈</div>" : ""));
+  }
+}
+function renderDaily(){
+  var st = dailyStation(), vars = dailyVariants();
+  var card = $("daily-card");
+  card.style.setProperty("--band", st.color);
+  card.className = "daily-card" + vars.map(function(v){ return " variant-" + v; }).join("");
+  $("daily-emoji").textContent = vars.indexOf("christmas")>=0 ? "🎄" : (vars.indexOf("evening")>=0 ? "🌙" : (st.emoji || "🚃"));
+  $("daily-name").textContent = st.name + "（" + st.kana + "）";
+  $("daily-meta").textContent = st.pref + " · " + st.line + " · " + st.roma;
+  $("daily-spot").textContent = (st.emoji||"🚃") + " " + (st.spot||st.name) + " · " + (st.spotEn||"");
+  var badges = $("daily-badges"); badges.innerHTML = "";
+  vars.forEach(function(v){
+    var b = document.createElement("span"); b.className="dc-badge";
+    var owned = !!variantStamps[v + ":" + st.name];
+    b.textContent = variantLabel(v) + (owned ? " スタンプ✓" : " 限定スタンプ");
+    badges.appendChild(b);
+  });
+  if(collected[st.name]){
+    var b2 = document.createElement("span"); b2.className="dc-badge"; b2.textContent="✓ スタンプGET済み"; badges.appendChild(b2);
+  }
+  $("daily-fact").textContent = st.fact || "";
+  $("daily-fact-en").textContent = st.factEn || "";
+  $("daily-share-preview").textContent = dailyShareText();
+}
 
   var game = null;              // active run
   var timerId = null;
@@ -958,6 +1083,8 @@ $("home-osaka-label").textContent = osakaGot + " / " + osakaTotal;
 $("home-osaka-fill").style.width = Math.round(osakaGot/osakaTotal*100) + "%";
 var book = $("home-stamp-book"); book.innerHTML = "";
 var gotStations = STATIONS.filter(function(st){return collected[st.name];});
+renderDaily();
+renderTiers($("home-tiers"), $("home-cert"));
 if(gotStations.length){
   gotStations.forEach(function(st){
     var chip=document.createElement("span"); chip.className="got-chip";
@@ -978,8 +1105,9 @@ if(gotStations.length){
       score:0, combo:0, maxCombo:0, lives:3, correct:0, wrong:0,
  target:null, lastTargetName:null, promptAt:0, locked:true,
 endAt:0, lastTickSec:99, newStations:[], learned:[], finished:false,
-paused:false, pausedAt:0, learn:false
+paused:false, pausedAt:0, learn:false, forcedFirst:(startGame._forcedFirst||null)
 };
+    startGame._forcedFirst = null;
 document.querySelector(".hud").style.display="";
 document.querySelector(".timer-row").style.display="";
 $("learn-card").hidden=true;
@@ -1022,8 +1150,9 @@ show("game");
       score:0, combo:0, maxCombo:0, lives:3, correct:0, wrong:0,
       target:null, lastTargetName:null, promptAt:0, locked:false,
       endAt:0, lastTickSec:99, newStations:[], learned:[], finished:false,
-      paused:false, pausedAt:0, learn:true
+      paused:false, pausedAt:0, learn:true, forcedFirst:(startLearn._forcedFirst||null)
     };
+    startLearn._forcedFirst = null;
     clearInterval(timerId);
     $("pause-overlay").classList.remove("show");
     $("countdown").classList.remove("show");
@@ -1092,7 +1221,8 @@ n.classList.toggle("low", remainMs<=10000);
   }
 
   function nextRound(){
-    game.target = pickTarget();
+    if(game.forcedFirst){ game.target = game.forcedFirst; game.forcedFirst = null; }
+    else game.target = pickTarget();
     game.lastTargetName = game.target.name;
     game.promptAt = Date.now();
     game.locked = false;
@@ -1157,7 +1287,7 @@ ensureAudio();
      if(!game.learned.some(function(st){return st.name===station.name;})) game.learned.push(station);
      var learnIsNew = !collected[station.name];
      if(learnIsNew){ collected[station.name]=true; game.newStations.push(station); }
-     saveProgress();
+     saveProgress(); awardVariantStamps(station);
      card.classList.add("correct");
      card.insertAdjacentHTML("beforeend", "<span class='mark'>○</span>");
      burst(card); sfxCorrect(game.correct); buzz(15);
@@ -1196,7 +1326,7 @@ tone(1047,.18,"triangle",.1,.16);
       if(!game.learned.some(function(st){return st.name===station.name;})) game.learned.push(station);
       var isNew = !collected[station.name];
       if(isNew){ collected[station.name] = true; game.newStations.push(station); }
-      saveProgress();
+      saveProgress(); awardVariantStamps(station);
 
       card.classList.add("correct");
       card.insertAdjacentHTML("beforeend", "<span class='mark'>○</span>");
@@ -1353,6 +1483,7 @@ countUp($("final-score"), game.score);
     }else{
       learnedList.innerHTML="<p>今回はまだなし。まなぶモードでゆっくり覚えよう📖</p>";
     }
+    renderTiers($("result-tiers"), $("result-cert"));
     $("result-progress-label").textContent = collectedCount() + " / " + STATIONS.length;
     $("result-progress-fill").style.width = Math.round(collectedCount()/STATIONS.length*100) + "%";
  $("result-streak-msg").textContent =
@@ -1456,6 +1587,11 @@ if(document.hidden) pauseGame();
 /* ---------------- buttons ---------------- */
   $("start-btn").addEventListener("click", startGame);
   $("learn-btn").addEventListener("click", startLearn);
+  $("daily-play-btn").addEventListener("click", function(){ startGame._forcedFirst = dailyStation(); startGame(); });
+  $("daily-learn-btn").addEventListener("click", function(){ startLearn._forcedFirst = dailyStation(); startLearn(); });
+  $("daily-share-btn").addEventListener("click", function(){
+    copyText(dailyShareText(), "コピーしました！LINEに貼ってね 💬");
+  });
   $("learn-next-btn").addEventListener("click", function(){
     if(!game || !game.learn || game.finished) return;
     ensureAudio(); $("learn-card").hidden=true; nextRound();

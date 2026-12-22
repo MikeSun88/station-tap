@@ -481,6 +481,13 @@ padding:22px 22px 18px; text-align:center; width:min(330px,88vw); box-shadow:var
 .tier-badge.got{border-color:#f5b301;background:linear-gradient(135deg,#fff7d6,#ffe9a8);color:var(--ink)}
 .cert-card{margin-top:10px;border:3px double #f5b301;background:linear-gradient(160deg,#fffdf2,#fff3c4);border-radius:16px;padding:12px;text-align:center;font-weight:900;overflow-wrap:anywhere}
 .cert-card .cert-big{font-size:34px;line-height:1.2}
+/* ---------- capybara conductor mascot ---------- */
+.mascot-badge{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px auto 2px;max-width:340px;background:#fff8ec;border:2.5px solid #e8c98a;border-radius:999px;padding:6px 14px;font-weight:900;color:#7a5520;box-shadow:var(--shadow);overflow-wrap:anywhere}
+.mascot-badge .mb-face{font-size:26px;line-height:1;white-space:nowrap}
+.mascot-badge .mb-name{font-family:"Zen Maru Gothic",sans-serif;font-size:16px}
+.mascot-badge .mb-sub{display:block;font-size:11px;letter-spacing:.08em;color:#a07c3f}
+.daily-card .dc-conductor{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:rgba(255,255,255,.92);color:#7a5520;border-radius:999px;padding:4px 13px;font-size:13.5px;font-weight:900;overflow-wrap:anywhere}
+.daily-card .dc-conductor .mb-face{font-size:20px;line-height:1;white-space:nowrap}
 /* LINE MINI App endpoint build: players see only the game */
 .mode-toggle{display:none !important}
 #yt-kit,#line-notes{display:none !important}
@@ -530,6 +537,7 @@ html{background:#bfe8ff}
     </div>
 
     <div class="train-track" aria-hidden="true"><span class="train-runner">🚃<span class="puff">💨</span></span></div>
+    <div class="mascot-badge" aria-label="マスコット カピ車掌"><span class="mb-face" aria-hidden="true">🦫🎩</span><span><span class="mb-name">カピ車掌</span><span class="mb-sub">CAPYBARA CONDUCTOR</span></span></div>
     <p class="tagline"><span class="sec">60秒</span>！正しい駅をタップしよう🚃
  <small id="tagline-sub">友だちとスコア勝負！ Find the station, tap it fast!</small>
     </p>
@@ -557,6 +565,7 @@ html{background:#bfe8ff}
         <div class="dc-meta" id="daily-meta"></div>
         <div class="dc-spot" id="daily-spot"></div>
         <div id="daily-badges"></div>
+        <div><span class="dc-conductor"><span class="mb-face" aria-hidden="true">🦫🎩</span>カピ車掌のおすすめ！</span></div>
       </div>
       <p class="daily-fact" id="daily-fact"></p>
       <p class="fact-en" id="daily-fact-en"></p>

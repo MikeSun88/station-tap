@@ -488,6 +488,28 @@ padding:22px 22px 18px; text-align:center; width:min(330px,88vw); box-shadow:var
 .mascot-badge .mb-sub{display:block;font-size:11px;letter-spacing:.08em;color:#a07c3f}
 .daily-card .dc-conductor{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:rgba(255,255,255,.92);color:#7a5520;border-radius:999px;padding:4px 13px;font-size:13.5px;font-weight:900;overflow-wrap:anywhere}
 .daily-card .dc-conductor .mb-face{font-size:20px;line-height:1;white-space:nowrap}
+/* ---------- stamp-press (calm ASMR daily stamp) ---------- */
+.daily-card{position:relative;overflow:hidden;--stamp-ink:#16803c}
+.daily-card>*{position:relative;z-index:1}
+.daily-card .stamp-ink{position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 50% 46%,var(--stamp-ink) 0 18%,transparent 19%);opacity:0;transform:scale(.25);transition:transform 1.4s ease,opacity 1.4s ease;mix-blend-mode:multiply;pointer-events:none}
+.daily-card.pressing .stamp-ink{opacity:.16;transform:scale(2.4);transition:transform .65s ease,opacity .65s ease}
+.daily-card.stamp-done .stamp-ink{opacity:.30;transform:scale(4.8)}
+.daily-card .dc-emoji{filter:grayscale(1);opacity:.55;transition:filter 1.2s ease,opacity 1.2s ease}
+.daily-card.stamp-done .dc-emoji{filter:none;opacity:1}
+.daily-stamp-seal{position:absolute!important;right:12px;top:12px;z-index:2;width:78px;height:78px;border:5px solid var(--stamp-ink);border-radius:50%;color:var(--stamp-ink);background:rgba(255,255,255,.88);display:grid;place-items:center;font-weight:900;font-size:15px;line-height:1.15;transform:rotate(-10deg) scale(2);opacity:0;transition:.55s ease;pointer-events:none;overflow-wrap:anywhere;padding:4px}
+.daily-card.stamp-done .daily-stamp-seal{opacity:.94;transform:rotate(-10deg) scale(1)}
+.stamp-press{margin-top:12px;text-align:center}
+.stamp-press-title{font-weight:900;margin:0 0 2px}
+.stamp-press-sub{font-size:13px;font-weight:700;color:var(--ink-soft);margin:0}
+.ink-colors{display:flex;gap:14px;justify-content:center;margin:12px 0}
+.ink-btn{width:52px;height:52px;border-radius:50%;border:4px solid #fff;box-shadow:0 3px 12px rgba(0,0,0,.22);cursor:pointer;padding:0}
+.ink-btn.sel{outline:4px solid var(--ink);outline-offset:2px}
+.stamp-press-btn{width:100%;border:0;border-radius:999px;padding:16px 12px;font-size:19px;font-weight:900;background:#16a34a;color:#fff;box-shadow:0 8px 20px rgba(22,163,74,.35);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;overflow-wrap:anywhere}
+.stamp-press-btn:active{transform:scale(.985)}
+.stamp-catchup{font-size:13px;font-weight:700;color:var(--ink-soft);line-height:1.6;margin:9px 0 0}
+.stamp-share-preview{white-space:pre-wrap;text-align:left;background:#fff8ec;border:2px dashed #e8c98a;border-radius:14px;padding:9px 12px;margin-top:9px;font-size:13.5px;font-weight:700;overflow-wrap:anywhere}
+.stamp-share-copy{width:100%;margin-top:9px;border:2.5px solid var(--ink);background:#fff;border-radius:999px;padding:9px;font-weight:900;font-size:15px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.daily-card .stamp-ink,.daily-card .dc-emoji,.daily-stamp-seal{transition:none!important}}
 /* LINE MINI App endpoint build: players see only the game */
 .mode-toggle{display:none !important}
 #yt-kit,#line-notes{display:none !important}
@@ -560,6 +582,8 @@ html{background:#bfe8ff}
       <h2>今日の駅<small>DAILY STATION</small></h2>
       <p>みんな同じ駅！今日の駅を当ててシェアしよう🚃</p>
       <div class="daily-card" id="daily-card">
+        <div class="stamp-ink" aria-hidden="true"></div>
+        <div class="daily-stamp-seal" id="daily-stamp-seal" aria-hidden="true">GET!</div>
         <span class="dc-emoji" id="daily-emoji">🚃</span>
         <div class="dc-name" id="daily-name">駅</div>
         <div class="dc-meta" id="daily-meta"></div>
@@ -569,6 +593,19 @@ html{background:#bfe8ff}
       </div>
       <p class="daily-fact" id="daily-fact"></p>
       <p class="fact-en" id="daily-fact-en"></p>
+      <div class="stamp-press" aria-label="今日の駅スタンプ押し">
+        <p class="stamp-press-title">今日の駅スタンプ</p>
+        <p class="stamp-press-sub">押して、色が広がる。ゆっくり気持ちいい。</p>
+        <div class="ink-colors" role="group" aria-label="インクの色">
+          <button class="ink-btn sel" type="button" data-ink="#16803c" data-ink-name="緑" style="background:#16803c" aria-label="緑インク" aria-pressed="true"></button>
+          <button class="ink-btn" type="button" data-ink="#dc2626" data-ink-name="赤" style="background:#dc2626" aria-label="赤インク" aria-pressed="false"></button>
+          <button class="ink-btn" type="button" data-ink="#2563eb" data-ink-name="青" style="background:#2563eb" aria-label="青インク" aria-pressed="false"></button>
+        </div>
+        <button class="stamp-press-btn" id="stamp-press-btn" type="button">長押しでスタンプ！ PRESS &amp; HOLD</button>
+        <p class="stamp-catchup" id="stamp-catchup">休んだ日も大丈夫。あとから集められるよ。<br>Missing a day is okay — catch up anytime, no punishment.</p>
+        <div class="stamp-share-preview" id="stamp-share-preview" aria-label="スタンプシェア文プレビュー" hidden></div>
+        <button class="stamp-share-copy" id="stamp-share-copy" type="button" hidden>📋 スタンプのシェア文をコピー</button>
+      </div>
       <div class="daily-btns">
         <button class="big-btn" id="daily-play-btn" type="button">今日の駅であそぶ<small>PLAY · 60 SEC</small></button>
         <button class="big-btn learn-btn" id="daily-learn-btn" type="button">📖 学ぶ<small>LEARN IT</small></button>
@@ -857,12 +894,13 @@ html{background:#bfe8ff}
   var todayBest = saved.todayDate===todayKey ? (saved.todayBest||0) : 0;
   var variantStamps = {};
   (Array.isArray(saved.variantStamps)?saved.variantStamps:[]).forEach(function(k){ variantStamps[k]=true; });
+  var stampPress = (saved.stampPress && typeof saved.stampPress==="object" && !Array.isArray(saved.stampPress)) ? saved.stampPress : {};
   function saveProgress(){
     try{
       if(window.localStorage) localStorage.setItem(SAVE_KEY, JSON.stringify({
         collected:Object.keys(collected), best:best, bestCorrect:bestCorrect,
         streakDays:streakDays, lastPlayed:playedToday?todayKey:(saved.lastPlayed||null),
-        playedDates:playedDates, todayDate:todayKey, todayBest:todayBest, variantStamps:Object.keys(variantStamps)
+        playedDates:playedDates, todayDate:todayKey, todayBest:todayBest, variantStamps:Object.keys(variantStamps), stampPress:stampPress
       }));
     }catch(e){ /* private mode etc: keep playing in-memory */ }
   }
@@ -899,6 +937,47 @@ function awardVariantStamps(station){
     setTimeout(function(){ toast("✨ 限定スタンプGET！ " + fresh.join(" ") + " " + station.name); }, 350);
   }
 }
+function jstDateKey(){ return dateKey(jstNow()); }
+function stampPressToday(){
+  var rec = stampPress[jstDateKey()];
+  return (rec && rec.station===dailyStation().name) ? rec : null;
+}
+var selectedInk = {color:"#16803c", name:"緑"};
+function stampShareText(){
+  var st = dailyStation(), rec = stampPressToday();
+  var inkName = rec && rec.inkName ? rec.inkName : selectedInk.name;
+  return "駅タップ 今日の駅スタンプ 🚃\n" +
+    (st.emoji||"🚃") + " " + st.name + "（" + (st.spot||st.name) + "）GET!\n" +
+    inkName + "インクで押したよ。\n" +
+    "休んだ日もあとから集められるよ。\n" + LINE_LINK;
+}
+function sfxStampPress(){
+  var ctx = ensureAudio(); if(!ctx) return;
+  var t = ctx.currentTime;
+  var osc = ctx.createOscillator(), gain = ctx.createGain();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(82, t);
+  osc.frequency.exponentialRampToValueAtTime(48, t+.28);
+  gain.gain.setValueAtTime(.5, t);
+  gain.gain.exponentialRampToValueAtTime(.001, t+.35);
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.start(t); osc.stop(t+.36);
+  tone(880, .5, "sine", .18, .16);
+  tone(1174.66, .55, "sine", .34, .16);
+}
+function finishStampPress(){
+  var st = dailyStation(), card = $("daily-card");
+  card.classList.remove("pressing");
+  if(card.classList.contains("stamp-done")) return;
+  stampPress[jstDateKey()] = {station:st.name, ink:selectedInk.color, inkName:selectedInk.name};
+  collected[st.name] = true;
+  saveProgress();
+  awardVariantStamps(st);
+  sfxStampPress();
+  buzz(35);
+  renderHome();
+  toast("🎉 " + st.name + "スタンプGET！");
+}
 function dailyShareText(){
   var st = dailyStation(), j = jstNow();
   var got = !!collected[st.name];
@@ -932,7 +1011,22 @@ function renderDaily(){
   var st = dailyStation(), vars = dailyVariants();
   var card = $("daily-card");
   card.style.setProperty("--band", st.color);
-  card.className = "daily-card" + vars.map(function(v){ return " variant-" + v; }).join("");
+  var stampRec = stampPressToday();
+  if(stampRec && stampRec.ink) selectedInk = {color:stampRec.ink, name:stampRec.inkName||selectedInk.name};
+  card.className = "daily-card" + vars.map(function(v){ return " variant-" + v; }).join("") + (stampRec ? " stamp-done" : "");
+  card.style.setProperty("--stamp-ink", selectedInk.color);
+  $("daily-stamp-seal").innerHTML = st.name + "<br>GET!";
+  Array.prototype.forEach.call(document.querySelectorAll(".ink-btn"), function(btn){
+    var on = btn.getAttribute("data-ink")===selectedInk.color;
+    btn.classList.toggle("sel", on);
+    btn.setAttribute("aria-pressed", String(on));
+  });
+  $("stamp-press-btn").textContent = stampRec ? "できた！🎉 色を変えてもう一度押せるよ" : "長押しでスタンプ！ PRESS & HOLD";
+  var archiveDays = Object.keys(stampPress).length;
+  $("stamp-catchup").innerHTML = "休んだ日も大丈夫。あとから集められるよ。" + (archiveDays ? " スタンプ帳 " + archiveDays + "日分保存済み。" : "") + "<br>Missing a day is okay — catch up anytime, no punishment.";
+  $("stamp-share-preview").hidden = !stampRec;
+  $("stamp-share-copy").hidden = !stampRec;
+  if(stampRec) $("stamp-share-preview").textContent = stampShareText();
   $("daily-emoji").textContent = vars.indexOf("christmas")>=0 ? "🎄" : (vars.indexOf("evening")>=0 ? "🌙" : (st.emoji || "🚃"));
   $("daily-name").textContent = st.name + "（" + st.kana + "）";
   $("daily-meta").textContent = st.pref + " · " + st.line + " · " + st.roma;
@@ -1596,6 +1690,38 @@ if(document.hidden) pauseGame();
 /* ---------------- buttons ---------------- */
   $("start-btn").addEventListener("click", startGame);
   $("learn-btn").addEventListener("click", startLearn);
+  Array.prototype.forEach.call(document.querySelectorAll(".ink-btn"), function(btn){
+    btn.addEventListener("click", function(){
+      selectedInk = {color:btn.getAttribute("data-ink"), name:btn.getAttribute("data-ink-name")};
+      var rec = stampPressToday();
+      if(rec && rec.ink !== selectedInk.color){
+        delete stampPress[jstDateKey()];
+        saveProgress();
+      }
+      renderDaily();
+    });
+  });
+  var stampTimer = null;
+  function stampPressStart(e){
+    if($("daily-card").classList.contains("stamp-done")) return;
+    e.preventDefault();
+    ensureAudio();
+    $("daily-card").classList.add("pressing");
+    clearTimeout(stampTimer);
+    stampTimer = setTimeout(finishStampPress, 650);
+  }
+  function stampPressCancel(){
+    clearTimeout(stampTimer);
+    $("daily-card").classList.remove("pressing");
+  }
+  $("stamp-press-btn").addEventListener("pointerdown", stampPressStart);
+  $("stamp-press-btn").addEventListener("pointerup", stampPressCancel);
+  $("stamp-press-btn").addEventListener("pointerleave", stampPressCancel);
+  $("stamp-press-btn").addEventListener("pointercancel", stampPressCancel);
+  $("stamp-press-btn").addEventListener("click", function(e){ if(e.detail===0) finishStampPress(); });
+  $("stamp-share-copy").addEventListener("click", function(){
+    copyText(stampShareText(), "コピーしました！LINEに貼ってね 💬");
+  });
   $("daily-play-btn").addEventListener("click", function(){ startGame._forcedFirst = dailyStation(); startGame(); });
   $("daily-learn-btn").addEventListener("click", function(){ startLearn._forcedFirst = dailyStation(); startLearn(); });
   $("daily-share-btn").addEventListener("click", function(){

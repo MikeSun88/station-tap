@@ -510,6 +510,31 @@ padding:22px 22px 18px; text-align:center; width:min(330px,88vw); box-shadow:var
 .stamp-share-preview{white-space:pre-wrap;text-align:left;background:#fff8ec;border:2px dashed #e8c98a;border-radius:14px;padding:9px 12px;margin-top:9px;font-size:13.5px;font-weight:700;overflow-wrap:anywhere}
 .stamp-share-copy{width:100%;margin-top:9px;border:2.5px solid var(--ink);background:#fff;border-radius:999px;padding:9px;font-weight:900;font-size:15px;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.daily-card .stamp-ink,.daily-card .dc-emoji,.daily-stamp-seal{transition:none!important}}
+/* ---------- v6 morning kind word + evening thank-you stamp ---------- */
+.morning-kind{margin-top:11px;background:linear-gradient(160deg,#fff8e6,#fffdf7);border:2.5px solid #f0dfba;border-radius:18px;padding:12px 14px;text-align:center;overflow-wrap:anywhere}
+.morning-kind .mk-tag{font-weight:900;font-size:13px;letter-spacing:.04em;color:#a07c3f}
+.morning-kind .mk-jp{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:19px;line-height:1.6;margin-top:3px}
+.morning-kind .mk-en{font-size:13px;font-weight:700;color:var(--ink-soft);line-height:1.55}
+.evening-panel{border-color:#c9c3f2;background:linear-gradient(170deg,#f4f1ff,#fffdf7 70%);--evening-ink:#e11d78}
+.evening-seal{width:104px;height:104px;margin:10px auto 4px;border:5px solid var(--evening-ink);border-radius:50%;color:var(--evening-ink);background:rgba(255,255,255,.9);display:grid;place-items:center;font-weight:900;font-size:19px;line-height:1.25;text-align:center;transform:rotate(-8deg) scale(1.55);opacity:0;transition:transform .6s ease,opacity .6s ease;pointer-events:none;padding:6px}
+.evening-panel.pressing .evening-seal{opacity:.45;transform:rotate(-8deg) scale(1.18)}
+.evening-panel.evening-done .evening-seal{opacity:.95;transform:rotate(-8deg) scale(1)}
+.evening-prompt{text-align:center;font-weight:800;line-height:1.65;margin:6px 0 0;overflow-wrap:anywhere}
+.evening-prompt small{display:block;color:var(--ink-soft);font-weight:700}
+.evening-week{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:14px 0 4px}
+.evening-week .eday{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;background:#eef2f5;color:#8aa5b8;border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.evening-week .eday.on{color:#fff}
+.evening-week .eday.today{outline:4px solid var(--ink);outline-offset:1px}
+.evening-week-note{text-align:center;font-size:13px;font-weight:700;color:var(--ink-soft);line-height:1.6;margin:4px 0 0}
+.evening-ink-btn{width:52px;height:52px;border-radius:50%;border:4px solid #fff;box-shadow:0 3px 12px rgba(0,0,0,.22);cursor:pointer;padding:0}
+.evening-ink-btn.sel{outline:4px solid var(--ink);outline-offset:2px}
+.evening-press-btn{width:100%;border:0;border-radius:999px;padding:16px 12px;font-size:19px;font-weight:900;background:#6d5bd0;color:#fff;box-shadow:0 8px 20px rgba(109,91,208,.35);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;overflow-wrap:anywhere}
+.evening-press-btn:active{transform:scale(.985)}
+.capybara-postcard{margin-top:14px;background:#fff;border:3px dashed #f0c36d;border-radius:20px;padding:14px 16px;text-align:center;font-weight:800;line-height:1.7;overflow-wrap:anywhere}
+.capybara-postcard small{display:block;color:var(--ink-soft);font-weight:700}
+.evening-share-preview{white-space:pre-wrap;text-align:left;background:#f4f1ff;border:2px dashed #c9c3f2;border-radius:14px;padding:9px 12px;margin-top:12px;font-size:13.5px;font-weight:700;overflow-wrap:anywhere}
+.evening-share-copy{width:100%;margin-top:9px;border:2.5px solid var(--ink);background:#fff;border-radius:999px;padding:9px;font-weight:900;font-size:15px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.evening-seal{transition:none!important}}
 /* LINE MINI App endpoint build: players see only the game */
 .mode-toggle{display:none !important}
 #yt-kit,#line-notes{display:none !important}
@@ -593,6 +618,11 @@ html{background:#bfe8ff}
       </div>
       <p class="daily-fact" id="daily-fact"></p>
       <p class="fact-en" id="daily-fact-en"></p>
+      <div class="morning-kind" aria-label="朝の駅 やさしい言葉">
+        <div class="mk-tag">☀️ 朝の駅 MORNING STATION · 今日のやさしい言葉</div>
+        <div class="mk-jp" id="morning-kind-jp">「ゆっくりで大丈夫。いい一日になるよ。」</div>
+        <div class="mk-en" id="morning-kind-en">“Slow is okay. Today will be a good day.”</div>
+      </div>
       <div class="stamp-press" aria-label="今日の駅スタンプ押し">
         <p class="stamp-press-title">今日の駅スタンプ</p>
         <p class="stamp-press-sub">押して、色が広がる。ゆっくり気持ちいい。</p>
@@ -612,6 +642,24 @@ html{background:#bfe8ff}
       </div>
       <button class="daily-share" id="daily-share-btn" type="button">📋 今日の駅をシェア用にコピー</button>
       <div class="daily-share-preview" id="daily-share-preview" aria-label="シェア文プレビュー"></div>
+    </div>
+
+    <div class="panel evening-panel" id="evening-panel">
+      <h2>🌙 夜のありがとう<small>EVENING THANK-YOU</small></h2>
+      <div class="evening-seal" id="evening-seal" aria-hidden="true">ありがとう<br>🌸</div>
+      <p class="evening-prompt">今日、ありがとうと思ったことをひとつ思い出して、スタンプを押してね。<small>Think of one thank-you from today, then press your stamp.</small></p>
+      <div class="evening-week" id="evening-week" aria-label="今週の色カレンダー"></div>
+      <p class="evening-week-note">色カレンダー COLOR WEEK · 休んだ日も大丈夫<br>Missing a day is okay — no punishment.</p>
+      <div class="ink-colors" role="group" aria-label="夜のインクの色">
+        <button class="evening-ink-btn sel" type="button" data-evening-ink="#e11d78" data-evening-ink-name="ピンク" style="background:#e11d78" aria-label="ピンクインク" aria-pressed="true"></button>
+        <button class="evening-ink-btn" type="button" data-evening-ink="#16803c" data-evening-ink-name="緑" style="background:#16803c" aria-label="緑インク" aria-pressed="false"></button>
+        <button class="evening-ink-btn" type="button" data-evening-ink="#2563eb" data-evening-ink-name="青" style="background:#2563eb" aria-label="青インク" aria-pressed="false"></button>
+        <button class="evening-ink-btn" type="button" data-evening-ink="#f59e0b" data-evening-ink-name="金" style="background:#f59e0b" aria-label="金インク" aria-pressed="false"></button>
+      </div>
+      <button class="evening-press-btn" id="evening-press-btn" type="button">長押しでありがとうスタンプ 🌙</button>
+      <div class="capybara-postcard" id="capybara-postcard" hidden>🦫🎩 カピ車掌からの絵はがき<br>🌷🌼🌸 駅にお花が咲いたよ！<br>「留守の間、駅を見てたよ。また明日ね。」<small>Your station grew while you were away. Flowers are waiting.</small></div>
+      <div class="evening-share-preview" id="evening-share-preview" aria-label="夜のありがとうシェア文プレビュー" hidden></div>
+      <button class="evening-share-copy" id="evening-share-copy" type="button" hidden>📋 夜のありがとうシェア文をコピー</button>
     </div>
 
     <div class="panel">
@@ -895,12 +943,13 @@ html{background:#bfe8ff}
   var variantStamps = {};
   (Array.isArray(saved.variantStamps)?saved.variantStamps:[]).forEach(function(k){ variantStamps[k]=true; });
   var stampPress = (saved.stampPress && typeof saved.stampPress==="object" && !Array.isArray(saved.stampPress)) ? saved.stampPress : {};
+  var eveningStamps = (saved.eveningStamps && typeof saved.eveningStamps==="object" && !Array.isArray(saved.eveningStamps)) ? saved.eveningStamps : {};
   function saveProgress(){
     try{
       if(window.localStorage) localStorage.setItem(SAVE_KEY, JSON.stringify({
         collected:Object.keys(collected), best:best, bestCorrect:bestCorrect,
         streakDays:streakDays, lastPlayed:playedToday?todayKey:(saved.lastPlayed||null),
-        playedDates:playedDates, todayDate:todayKey, todayBest:todayBest, variantStamps:Object.keys(variantStamps), stampPress:stampPress
+        playedDates:playedDates, todayDate:todayKey, todayBest:todayBest, variantStamps:Object.keys(variantStamps), stampPress:stampPress, eveningStamps:eveningStamps
       }));
     }catch(e){ /* private mode etc: keep playing in-memory */ }
   }
@@ -978,6 +1027,80 @@ function finishStampPress(){
   renderHome();
   toast("🎉 " + st.name + "スタンプGET！");
 }
+/* ---------------- v6 morning kind word + evening thank-you ---------------- */
+var KIND_WORDS = [
+  {jp:"「ゆっくりで大丈夫。いい一日になるよ。」", en:"“Slow is okay. Today will be a good day.”"},
+  {jp:"「小さな一歩で大丈夫。駅は待ってるよ。」", en:"“One small step is enough. The station is waiting.”"},
+  {jp:"「笑顔の出発！今日もいい景色が見えるよ。」", en:"“Smile and depart! Good views are coming today.”"},
+  {jp:"「休むのも旅のうち。無理しないでね。」", en:"“Resting is part of the journey. Take it easy.”"},
+  {jp:"「ありがとうの気持ちが、駅を明るくするよ。」", en:"“A thankful heart makes the station brighter.”"},
+  {jp:"「今日の駅みたいに、新しい発見があるよ。」", en:"“Like today's station, a new discovery awaits.”"},
+  {jp:"「大丈夫、電車はまた来る。自分のペースでね。」", en:"“It's okay, another train will come. Go at your pace.”"}
+];
+function morningKindWord(){
+  var j = jstNow();
+  var seed = j.getFullYear()*372 + (j.getMonth()+1)*31 + j.getDate();
+  return KIND_WORDS[Math.abs(seed*3 + 5) % KIND_WORDS.length];
+}
+var selectedEveningInk = {color:"#e11d78", name:"ピンク"};
+function eveningStampToday(){
+  var rec = eveningStamps[jstDateKey()];
+  return (rec && typeof rec==="object") ? rec : null;
+}
+function eveningShareText(){
+  var st = dailyStation(), rec = eveningStampToday();
+  var inkName = rec && rec.inkName ? rec.inkName : selectedEveningInk.name;
+  return "駅タップ 朝の駅・夜のありがとう 🚃\n" +
+    "☀️ 今日の駅は" + st.name + (st.emoji||"🚃") + "\n" +
+    "🌙 夜のありがとうスタンプ押したよ（" + inkName + "）\n" +
+    "🦫 駅にお花が咲いたよ🌸\n" +
+    "LINEで無料👉 " + LINE_LINK;
+}
+function renderMorningEvening(){
+  var kind = morningKindWord();
+  $("morning-kind-jp").textContent = kind.jp;
+  $("morning-kind-en").textContent = kind.en;
+  var panel = $("evening-panel");
+  var rec = eveningStampToday();
+  if(rec && rec.ink) selectedEveningInk = {color:rec.ink, name:rec.inkName||selectedEveningInk.name};
+  panel.classList.toggle("evening-done", !!rec);
+  panel.style.setProperty("--evening-ink", selectedEveningInk.color);
+  Array.prototype.forEach.call(document.querySelectorAll(".evening-ink-btn"), function(btn){
+    var on = btn.getAttribute("data-evening-ink")===selectedEveningInk.color;
+    btn.classList.toggle("sel", on);
+    btn.setAttribute("aria-pressed", String(on));
+  });
+  $("evening-press-btn").textContent = rec ? "できた！🌸 色を変えてもう一度押せるよ" : "長押しでありがとうスタンプ 🌙";
+  var week = $("evening-week"); week.innerHTML = "";
+  var j = jstNow();
+  var todayIdx = (j.getDay()+6)%7; // Monday = 0, JST
+  var monday = new Date(j.getFullYear(), j.getMonth(), j.getDate()-todayIdx);
+  ["月","火","水","木","金","土","日"].forEach(function(d, i){
+    var dayKey = dateKey(new Date(monday.getFullYear(), monday.getMonth(), monday.getDate()+i));
+    var dayRec = eveningStamps[dayKey];
+    var el = document.createElement("div");
+    el.className = "eday" + (dayRec ? " on" : "") + (i===todayIdx ? " today" : "");
+    if(dayRec && dayRec.ink) el.style.background = dayRec.ink;
+    el.textContent = dayRec ? "🌸" : d;
+    el.title = d;
+    week.appendChild(el);
+  });
+  $("capybara-postcard").hidden = !rec;
+  $("evening-share-preview").hidden = !rec;
+  $("evening-share-copy").hidden = !rec;
+  if(rec) $("evening-share-preview").textContent = eveningShareText();
+}
+function finishEveningStamp(){
+  var panel = $("evening-panel");
+  panel.classList.remove("pressing");
+  if(eveningStampToday()) return;
+  eveningStamps[jstDateKey()] = {station:dailyStation().name, ink:selectedEveningInk.color, inkName:selectedEveningInk.name};
+  saveProgress();
+  sfxStampPress();
+  buzz(35);
+  renderHome();
+  toast("🌙 ありがとうスタンプGET！駅にお花が咲いたよ🌸");
+}
 function dailyShareText(){
   var st = dailyStation(), j = jstNow();
   var got = !!collected[st.name];
@@ -1044,6 +1167,7 @@ function renderDaily(){
   $("daily-fact").textContent = st.fact || "";
   $("daily-fact-en").textContent = st.factEn || "";
   $("daily-share-preview").textContent = dailyShareText();
+  renderMorningEvening();
 }
 
   var game = null;              // active run
@@ -1721,6 +1845,38 @@ if(document.hidden) pauseGame();
   $("stamp-press-btn").addEventListener("click", function(e){ if(e.detail===0) finishStampPress(); });
   $("stamp-share-copy").addEventListener("click", function(){
     copyText(stampShareText(), "コピーしました！LINEに貼ってね 💬");
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".evening-ink-btn"), function(btn){
+    btn.addEventListener("click", function(){
+      selectedEveningInk = {color:btn.getAttribute("data-evening-ink"), name:btn.getAttribute("data-evening-ink-name")};
+      var rec = eveningStampToday();
+      if(rec && rec.ink !== selectedEveningInk.color){
+        delete eveningStamps[jstDateKey()];
+        saveProgress();
+      }
+      renderMorningEvening();
+    });
+  });
+  var eveningTimer = null;
+  function eveningPressStart(e){
+    if(eveningStampToday()) return;
+    e.preventDefault();
+    ensureAudio();
+    $("evening-panel").classList.add("pressing");
+    clearTimeout(eveningTimer);
+    eveningTimer = setTimeout(finishEveningStamp, 650);
+  }
+  function eveningPressCancel(){
+    clearTimeout(eveningTimer);
+    $("evening-panel").classList.remove("pressing");
+  }
+  $("evening-press-btn").addEventListener("pointerdown", eveningPressStart);
+  $("evening-press-btn").addEventListener("pointerup", eveningPressCancel);
+  $("evening-press-btn").addEventListener("pointerleave", eveningPressCancel);
+  $("evening-press-btn").addEventListener("pointercancel", eveningPressCancel);
+  $("evening-press-btn").addEventListener("click", function(e){ if(e.detail===0) finishEveningStamp(); });
+  $("evening-share-copy").addEventListener("click", function(){
+    copyText(eveningShareText(), "コピーしました！LINEに貼ってね 💬");
   });
   $("daily-play-btn").addEventListener("click", function(){ startGame._forcedFirst = dailyStation(); startGame(); });
   $("daily-learn-btn").addEventListener("click", function(){ startLearn._forcedFirst = dailyStation(); startLearn(); });

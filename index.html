@@ -552,6 +552,39 @@ padding:22px 22px 18px; text-align:center; width:min(330px,88vw); box-shadow:var
 .passenger-share-preview{white-space:pre-wrap;text-align:left;background:#f6fbf7;border:2px dashed #57b96e;border-radius:14px;padding:9px 12px;margin-top:12px;font-size:13.5px;font-weight:700;overflow-wrap:anywhere}
 .passenger-share-copy{width:100%;margin-top:9px;border:2.5px solid var(--ink);background:#fff;border-radius:999px;padding:9px;font-weight:900;font-size:15px;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.passenger-panel *{transition:none!important}}
+/* ---------- v8 ekiben DIY + My Station Year card ---------- */
+.ekiben-panel{border-color:#ffd98a;background:linear-gradient(170deg,#fff7e8,#fffdf7 72%)}
+.ekiben-count{font-weight:900}
+.ekiben-capy{font-size:42px;text-align:center;line-height:1.2}
+.ekiben-react{text-align:center;font-weight:800;line-height:1.6;min-height:52px;overflow-wrap:anywhere}
+.ekiben-react small{display:block;color:var(--ink-soft);font-weight:700}
+.ekiben-box{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;background:#8a5a34;padding:10px;border-radius:16px;margin-top:10px}
+.ekiben-slot{background:#fff8ea;border-radius:12px;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:28px;text-align:center;padding:4px 2px}
+.ekiben-slot small{font-size:10px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+.ekiben-foods{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ekiben-food{border:2.5px solid #ffd98a;background:#fff;border-radius:16px;padding:12px 6px;font-weight:900;font-size:15px;cursor:pointer;color:var(--ink);overflow-wrap:anywhere}
+.ekiben-food .ef-emoji{font-size:30px;display:block}
+.ekiben-food small{display:block;color:var(--ink-soft);font-weight:700}
+.ekiben-food.done{background:#e9f9ee;border-color:#57b96e}
+.ekiben-fact{background:#f6fbf7;border-radius:12px;padding:11px;min-height:62px;line-height:1.6;margin-top:12px;font-weight:700;overflow-wrap:anywhere}
+.ekiben-fact small{display:block;color:var(--ink-soft)}
+.ekiben-share-preview{white-space:pre-wrap;text-align:left;background:#fff8ec;border:2px dashed #e8c98a;border-radius:14px;padding:9px 12px;margin-top:12px;font-size:13.5px;font-weight:700;overflow-wrap:anywhere}
+.ekiben-share-copy{width:100%;margin-top:9px;border:2.5px solid var(--ink);background:#fff;border-radius:999px;padding:9px;font-weight:900;font-size:15px;cursor:pointer}
+.ekiben-reset{width:100%;margin-top:9px;border:0;background:#eef3f7;color:#456;border-radius:999px;padding:11px;font-weight:900;font-size:14px;cursor:pointer}
+.year-panel{border:0;background:linear-gradient(145deg,#173f67,#2c7a7b);color:#fff;text-align:center}
+.year-panel h2 small{color:#bfe8ff}
+.year-big{font-size:44px;font-weight:900;line-height:1.15}
+.year-sub{font-weight:800;color:#dff3ff;margin:2px 0 8px}
+.year-stamps{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:8px 0}
+.year-chip{border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:6px 11px;font-weight:900;font-size:14px;cursor:pointer;overflow-wrap:anywhere}
+.year-chip.fav{background:#ffe08a;border-color:#ffe08a;color:#5b4300}
+.year-fav{font-weight:800;line-height:1.65;overflow-wrap:anywhere}
+.year-notes{font-size:21px;font-weight:900;letter-spacing:.06em;line-height:1.7;overflow-wrap:anywhere}
+.year-title{font-size:23px;font-weight:900;color:#ffe08a;margin-top:8px;overflow-wrap:anywhere}
+.year-title-en{font-weight:800;color:#dff3ff}
+.year-share-preview{white-space:pre-wrap;text-align:left;background:rgba(255,255,255,.14);border:2px dashed rgba(255,255,255,.5);border-radius:14px;padding:9px 12px;margin-top:12px;font-size:13.5px;font-weight:700;overflow-wrap:anywhere}
+.year-share-copy{width:100%;margin-top:9px;border:0;background:#06c755;color:#fff;border-radius:999px;padding:13px;font-weight:900;font-size:15px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.ekiben-panel *,.year-panel *{transition:none!important}}
 /* LINE MINI App endpoint build: players see only the game */
 .mode-toggle{display:none !important}
 #yt-kit,#line-notes{display:none !important}
@@ -693,6 +726,32 @@ html{background:#bfe8ff}
       <button class="passenger-play-btn" id="passenger-play-btn" type="button" disabled>🎵 歌をきく Play my song</button>
       <div class="passenger-share-preview" id="passenger-share-preview" aria-label="駅の歌シェア文プレビュー" hidden></div>
       <button class="passenger-share-copy" id="passenger-share-copy" type="button" hidden>📋 駅の歌シェア文をコピー</button>
+    </div>
+
+    <div class="panel ekiben-panel" id="ekiben-panel">
+      <h2>🍱 駅弁DIY<small>EKIBEN BOX</small></h2>
+      <p class="ekiben-count">今日の駅弁 <span id="ekiben-count">0/5</span> · 5つタップして完成させよう！<br><small>Tap 5 local foods to finish your ekiben box!</small></p>
+      <div class="ekiben-capy" aria-hidden="true">🦫🎩</div>
+      <div class="ekiben-react" id="ekiben-react">カピ車掌「好きなご当地グルメを5つ入れてね！」<small>Tap 5 local foods!</small></div>
+      <div class="ekiben-box" id="ekiben-box" aria-label="駅弁の箱"></div>
+      <div class="ekiben-foods" id="ekiben-foods"></div>
+      <div class="ekiben-fact" id="ekiben-fact">食べ物をタップすると、駅のひみつが出るよ。<small>Tap a food to learn its station secret.</small></div>
+      <div class="ekiben-share-preview" id="ekiben-share-preview" aria-label="駅弁シェア文プレビュー" hidden></div>
+      <button class="ekiben-share-copy" id="ekiben-share-copy" type="button" hidden>📋 駅弁をシェア用にコピー</button>
+      <button class="ekiben-reset" id="ekiben-reset" type="button">↺ もう一度作る / Make again</button>
+    </div>
+
+    <div class="panel year-panel" id="year-panel">
+      <h2>🌸 駅の旅まとめ<small>MY STATION YEAR</small></h2>
+      <div class="year-big" id="year-count">0駅</div>
+      <p class="year-sub">集めた駅 / Stations collected</p>
+      <div class="year-stamps" id="year-stamps" aria-label="集めた駅（タップでお気に入り）"></div>
+      <p class="year-fav" id="year-fav">⭐ お気に入り / Favorite<br>駅を集めると、ここにあなたの旅が出るよ。</p>
+      <p class="year-fav">🎵 わたしの駅メロディ / My melody<br><span class="year-notes" id="year-notes">♪</span></p>
+      <div class="year-title" id="year-title">🌱 これから駅旅人</div>
+      <div class="year-title-en" id="year-title-en">Starting Station Traveler</div>
+      <div class="year-share-preview" id="year-share-preview" aria-label="駅の旅まとめシェア文プレビュー" hidden></div>
+      <button class="year-share-copy" id="year-share-copy" type="button" hidden>📋 まとめカードをシェア用にコピー</button>
     </div>
 
     <div class="panel">
@@ -982,6 +1041,8 @@ html{background:#bfe8ff}
     if(collected[name] && passengerOrder.indexOf(name)<0) passengerOrder.push(name);
   });
   STATIONS.forEach(function(st){ if(collected[st.name] && passengerOrder.indexOf(st.name)<0) passengerOrder.push(st.name); });
+  var ekibenChosen = (Array.isArray(saved.ekiben)?saved.ekiben:[]).filter(function(id){ return typeof id==="string"; }).slice(0,5);
+  var favoriteStation = (typeof saved.favoriteStation==="string" && collected[saved.favoriteStation]) ? saved.favoriteStation : null;
   function collectStation(name){
     var isNew = !collected[name];
     collected[name] = true;
@@ -993,7 +1054,7 @@ html{background:#bfe8ff}
       if(window.localStorage) localStorage.setItem(SAVE_KEY, JSON.stringify({
         collected:Object.keys(collected), best:best, bestCorrect:bestCorrect,
         streakDays:streakDays, lastPlayed:playedToday?todayKey:(saved.lastPlayed||null),
-        playedDates:playedDates, todayDate:todayKey, todayBest:todayBest, variantStamps:Object.keys(variantStamps), stampPress:stampPress, eveningStamps:eveningStamps, passengerOrder:passengerOrder
+        playedDates:playedDates, todayDate:todayKey, todayBest:todayBest, variantStamps:Object.keys(variantStamps), stampPress:stampPress, eveningStamps:eveningStamps, passengerOrder:passengerOrder, ekiben:ekibenChosen, favoriteStation:favoriteStation
       }));
     }catch(e){ /* private mode etc: keep playing in-memory */ }
   }
@@ -1210,6 +1271,145 @@ function renderPassengerChime(){
   $("passenger-share-copy").hidden = n===0;
   if(n) $("passenger-share-preview").textContent = passengerShareText();
 }
+/* ---------------- v8 ekiben DIY + My Station Year card ---------------- */
+var EKIBEN_FOODS = [
+  {id:"takoyaki", e:"🐙", jp:"たこ焼き", en:"Takoyaki", st:"大阪", fact:"大阪のたこ焼きは、外カリッ中トロッ！", factEn:"Osaka takoyaki: crispy outside, melty inside!", react:"大阪の味！いいスタート！"},
+  {id:"ramen", e:"🍜", jp:"とんこつラーメン", en:"Tonkotsu Ramen", st:"博多", fact:"博多ラーメンは細麺と濃いスープが人気。", factEn:"Hakata ramen is famous for thin noodles and rich broth.", react:"ラーメン入った！温かいね！"},
+  {id:"momiji", e:"🍁", jp:"もみじ饅頭", en:"Momiji Manju", st:"広島", fact:"もみじ饅頭は宮島名物のあまいお菓子。", factEn:"Momiji manju is Miyajima's sweet maple-leaf cake.", react:"あまい幸せ、追加！"},
+  {id:"kakinoha", e:"🦌", jp:"奈良の柿の葉寿司", en:"Kaki Leaf Sushi", st:"近鉄奈良", fact:"柿の葉寿司は奈良の郷土料理。葉の香りがやさしい。", factEn:"Kaki-leaf sushi is a gentle Nara local dish.", react:"奈良の香り、すてき！"},
+  {id:"matcha", e:"🍵", jp:"抹茶スイーツ", en:"Matcha Sweets", st:"京都", fact:"京都の抹茶は、ほろ苦くて上品な味。", factEn:"Kyoto matcha is elegant and gently bitter.", react:"京都の緑で完成に近づいた！"},
+  {id:"crab", e:"🦀", jp:"かにめし", en:"Crab Rice", st:"北海道", fact:"かにめしは北海道の駅弁で人気。", factEn:"Crab rice is a popular Hokkaido ekiben.", react:"かに！ごちそうだね！"},
+  {id:"mikan", e:"🍊", jp:"みかん", en:"Mikan Orange", st:"愛媛", fact:"愛媛のみかんは甘くてジューシー。", factEn:"Ehime mikan are sweet and juicy.", react:"みかんで元気チャージ！"},
+  {id:"onigiri", e:"🍙", jp:"おにぎり", en:"Onigiri", st:"新潟", fact:"新潟のお米は、もちもちで甘い。", factEn:"Niigata rice is chewy and naturally sweet.", react:"おにぎりは旅の友だち！"}
+];
+function ekibenFood(id){ return EKIBEN_FOODS.filter(function(f){ return f.id===id; })[0] || null; }
+function ekibenList(){
+  var seen = {};
+  return ekibenChosen.map(ekibenFood).filter(function(f){
+    if(!f || seen[f.id]) return false; seen[f.id]=true; return true;
+  }).slice(0,5);
+}
+function ekibenShareText(){
+  var list = ekibenList();
+  return "🍱 わたしの駅弁できた！\n" +
+    list.map(function(f){ return f.e + f.jp; }).join("・") + "\n" +
+    "カピ車掌と駅タップ🚃\n" + LINE_LINK;
+}
+function showEkibenFact(f){
+  $("ekiben-fact").innerHTML = "<b>" + f.e + " " + f.jp + "（" + f.st + "）</b><br>" + f.fact + "<small>" + f.factEn + "</small>";
+}
+function renderEkiben(){
+  var list = ekibenList();
+  ekibenChosen = list.map(function(f){ return f.id; });
+  $("ekiben-count").textContent = list.length + "/5";
+  var box = $("ekiben-box"); box.innerHTML = "";
+  for(var i=0;i<5;i++){
+    var slot = document.createElement("div");
+    slot.className = "ekiben-slot";
+    if(list[i]) slot.innerHTML = list[i].e + "<small>" + list[i].jp + "</small>";
+    else slot.innerHTML = "⬜<small>空き</small>";
+    box.appendChild(slot);
+  }
+  var wrap = $("ekiben-foods"); wrap.innerHTML = "";
+  EKIBEN_FOODS.forEach(function(f){
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "ekiben-food" + (ekibenChosen.indexOf(f.id)>=0 ? " done" : "");
+    btn.innerHTML = "<span class='ef-emoji'>" + f.e + "</span>" + f.jp + "<small>" + f.en + "・" + f.st + "</small>";
+    btn.addEventListener("click", function(){ pickEkiben(f.id); });
+    wrap.appendChild(btn);
+  });
+  var done = list.length===5;
+  $("ekiben-share-preview").hidden = !done;
+  $("ekiben-share-copy").hidden = !done;
+  if(done) $("ekiben-share-preview").textContent = ekibenShareText();
+}
+function pickEkiben(id){
+  var f = ekibenFood(id); if(!f) return;
+  showEkibenFact(f);
+  if(ekibenChosen.indexOf(id)>=0) return;
+  if(ekibenChosen.length>=5){ toast("お弁当は5つまで！Box is full!🍱"); return; }
+  ekibenChosen.push(id);
+  saveProgress();
+  buzz(25);
+  tone(740 + ekibenChosen.length*90, .45, "sine", 0, .14);
+  $("ekiben-react").innerHTML = "カピ車掌「" + f.react + "」<small>" + ekibenChosen.length + "/5 " +
+    (ekibenChosen.length===5 ? "完成！Finished!🎉" : "あと" + (5-ekibenChosen.length) + "つ！") + "</small>";
+  renderEkiben();
+  if(ekibenChosen.length===5) toast("🍱 駅弁完成！シェアできるよ🎉");
+}
+function resetEkiben(){
+  ekibenChosen = [];
+  saveProgress();
+  $("ekiben-react").innerHTML = "カピ車掌「好きなご当地グルメを5つ入れてね！」<small>Tap 5 local foods!</small>";
+  $("ekiben-fact").innerHTML = "食べ物をタップすると、駅のひみつが出るよ。<small>Tap a food to learn its station secret.</small>";
+  renderEkiben();
+}
+function yearTitle(n){
+  if(n>=36) return {jp:"🏆 全36駅マスター", en:"All 36 Stations Master"};
+  if(n>=18) return {jp:"🥈 全国駅旅人", en:"Nationwide Station Traveler"};
+  if(n>=8) return {jp:"🥉 駅スタンプ名人", en:"Station Stamp Expert"};
+  if(n>=3) return {jp:"🏅 やさしい駅旅人", en:"Kind Station Traveler"};
+  if(n>=1) return {jp:"🌱 駅旅スタート", en:"Station Journey Starter"};
+  return {jp:"🌱 これから駅旅人", en:"Starting Station Traveler"};
+}
+function favoriteStationObj(){
+  var list = songStations();
+  if(!list.length) return null;
+  if(favoriteStation && collected[favoriteStation]){
+    var fav = STATIONS.filter(function(st){ return st.name===favoriteStation; })[0];
+    if(fav) return fav;
+  }
+  var daily = dailyStation();
+  if(collected[daily.name]) return daily;
+  return list[list.length-1];
+}
+function yearShareText(){
+  var list = songStations(), fav = favoriteStationObj(), title = yearTitle(list.length);
+  var j = jstNow();
+  return "🌸 わたしの駅の旅まとめ " + j.getFullYear() + "\n" +
+    "集めた駅 " + list.length + "駅：" + list.map(function(st){ return st.name; }).join("・") + "\n" +
+    "お気に入り：" + (fav ? fav.name + (fav.emoji||"🚃") : "まだないよ") + "\n" +
+    "駅メロディ：♪ " + list.map(chimeNoteName).join(" ") + " ♪\n" +
+    "称号：" + title.jp + "\n" +
+    "駅タップ🚃 " + LINE_LINK;
+}
+function renderYearCard(){
+  var list = songStations(), n = list.length, fav = favoriteStationObj(), title = yearTitle(n);
+  $("year-count").textContent = n + "駅";
+  var wrap = $("year-stamps"); wrap.innerHTML = "";
+  if(n){
+    list.forEach(function(st){
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "year-chip" + (fav && st.name===fav.name ? " fav" : "");
+      chip.textContent = (fav && st.name===fav.name ? "⭐ " : "") + (st.emoji||"🚃") + " " + st.name;
+      chip.title = "タップでお気に入り Tap to favorite";
+      chip.addEventListener("click", function(){
+        favoriteStation = st.name;
+        saveProgress();
+        buzz(20);
+        renderYearCard();
+        toast("⭐ お気に入りは" + st.name + "！");
+      });
+      wrap.appendChild(chip);
+    });
+  }else{
+    var empty = document.createElement("span");
+    empty.className = "year-chip";
+    empty.textContent = "まだ駅なし。1駅当ててみよう！🚃";
+    wrap.appendChild(empty);
+  }
+  $("year-fav").innerHTML = fav
+    ? "⭐ お気に入り / Favorite（駅をタップで変更）<br><b>" + (fav.emoji||"🚃") + " " + fav.name + " " + fav.roma + "</b>"
+    : "⭐ お気に入り / Favorite<br>駅を集めると、ここにあなたの旅が出るよ。";
+  $("year-notes").textContent = n ? "♪ " + list.map(chimeNoteName).join(" ") + " ♪" : "♪";
+  $("year-title").textContent = title.jp;
+  $("year-title-en").textContent = title.en;
+  $("year-share-preview").hidden = n===0;
+  $("year-share-copy").hidden = n===0;
+  if(n) $("year-share-preview").textContent = yearShareText();
+}
 function dailyShareText(){
   var st = dailyStation(), j = jstNow();
   var got = !!collected[st.name];
@@ -1421,6 +1621,8 @@ var book = $("home-stamp-book"); book.innerHTML = "";
 var gotStations = STATIONS.filter(function(st){return collected[st.name];});
 renderDaily();
 renderPassengerChime();
+renderEkiben();
+renderYearCard();
 renderTiers($("home-tiers"), $("home-cert"));
 if(gotStations.length){
   gotStations.forEach(function(st){
@@ -1992,6 +2194,13 @@ if(document.hidden) pauseGame();
   $("passenger-play-btn").addEventListener("click", playPassengerSong);
   $("passenger-share-copy").addEventListener("click", function(){
     copyText(passengerShareText(), "コピーしました！LINEに貼ってね 💬");
+  });
+  $("ekiben-share-copy").addEventListener("click", function(){
+    copyText(ekibenShareText(), "コピーしました！LINEに貼ってね 💬");
+  });
+  $("ekiben-reset").addEventListener("click", resetEkiben);
+  $("year-share-copy").addEventListener("click", function(){
+    copyText(yearShareText(), "コピーしました！LINEに貼ってね 💬");
   });
   $("daily-play-btn").addEventListener("click", function(){ startGame._forcedFirst = dailyStation(); startGame(); });
   $("daily-learn-btn").addEventListener("click", function(){ startLearn._forcedFirst = dailyStation(); startLearn(); });

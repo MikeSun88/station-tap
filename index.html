@@ -535,6 +535,23 @@ padding:22px 22px 18px; text-align:center; width:min(330px,88vw); box-shadow:var
 .evening-share-preview{white-space:pre-wrap;text-align:left;background:#f4f1ff;border:2px dashed #c9c3f2;border-radius:14px;padding:9px 12px;margin-top:12px;font-size:13.5px;font-weight:700;overflow-wrap:anywhere}
 .evening-share-copy{width:100%;margin-top:9px;border:2.5px solid var(--ink);background:#fff;border-radius:999px;padding:9px;font-weight:900;font-size:15px;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.evening-seal{transition:none!important}}
+/* ---------- v7 passenger + chime song ---------- */
+.passenger-panel{border-color:#bfe3c8;background:linear-gradient(170deg,#f2fbf4,#fffdf7 72%)}
+.passenger-count{text-align:center;font-weight:900;font-size:20px;margin:4px 0 0;overflow-wrap:anywhere}
+.passenger-count small{display:block;color:var(--ink-soft);font-size:13px;font-weight:700;line-height:1.6}
+.passenger-train{background:linear-gradient(180deg,#7ec8f7,#4aa8e8);border-radius:20px;padding:12px 10px 10px;color:#fff;margin-top:12px;box-shadow:0 6px 18px rgba(74,168,232,.3)}
+.passenger-train .pt-roof{font-weight:900;font-size:14px;text-align:center;overflow-wrap:anywhere}
+.passenger-seats{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+.passenger-seat{background:rgba(255,255,255,.35);border-radius:10px;min-height:42px;display:grid;place-items:center;font-size:24px;color:rgba(255,255,255,.85)}
+.passenger-seat.filled{background:#fff}
+.passenger-song{background:#fff;border:2.5px solid #e3d7ff;border-radius:18px;padding:12px;margin-top:12px;text-align:center;overflow-wrap:anywhere}
+.passenger-notes{font-size:20px;font-weight:900;line-height:1.7;min-height:34px;word-break:break-all}
+.passenger-route{font-size:13.5px;font-weight:700;color:var(--ink-soft);line-height:1.7}
+.passenger-play-btn{width:100%;border:0;border-radius:999px;padding:16px 12px;font-size:19px;font-weight:900;background:#7c5cd6;color:#fff;box-shadow:0 8px 20px rgba(124,92,214,.35);cursor:pointer;margin-top:12px;overflow-wrap:anywhere}
+.passenger-play-btn:disabled{background:#cbbff0;box-shadow:none;cursor:default}
+.passenger-share-preview{white-space:pre-wrap;text-align:left;background:#f6fbf7;border:2px dashed #57b96e;border-radius:14px;padding:9px 12px;margin-top:12px;font-size:13.5px;font-weight:700;overflow-wrap:anywhere}
+.passenger-share-copy{width:100%;margin-top:9px;border:2.5px solid var(--ink);background:#fff;border-radius:999px;padding:9px;font-weight:900;font-size:15px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.passenger-panel *{transition:none!important}}
 /* LINE MINI App endpoint build: players see only the game */
 .mode-toggle{display:none !important}
 #yt-kit,#line-notes{display:none !important}
@@ -660,6 +677,22 @@ html{background:#bfe8ff}
       <div class="capybara-postcard" id="capybara-postcard" hidden>🦫🎩 カピ車掌からの絵はがき<br>🌷🌼🌸 駅にお花が咲いたよ！<br>「留守の間、駅を見てたよ。また明日ね。」<small>Your station grew while you were away. Flowers are waiting.</small></div>
       <div class="evening-share-preview" id="evening-share-preview" aria-label="夜のありがとうシェア文プレビュー" hidden></div>
       <button class="evening-share-copy" id="evening-share-copy" type="button" hidden>📋 夜のありがとうシェア文をコピー</button>
+    </div>
+
+    <div class="panel passenger-panel" id="passenger-panel">
+      <h2>🚃 乗客と駅の歌<small>PASSENGERS &amp; STATION SONG</small></h2>
+      <p class="passenger-count"><span id="passenger-count">0 / 36</span> 乗客<small id="passenger-left">駅を集めると、乗客が1人増えて、歌に音が1つ増えるよ。<br>Each station you collect adds 1 passenger and 1 chime note.</small></p>
+      <div class="passenger-train" aria-label="カピ車掌の電車と乗客の席">
+        <div class="pt-roof">🦫🎩 カピ車掌の電車 CAPYBARA CONDUCTOR TRAIN</div>
+        <div class="passenger-seats" id="passenger-seats"></div>
+      </div>
+      <div class="passenger-song">
+        <div class="passenger-notes" id="passenger-notes">♪</div>
+        <div class="passenger-route" id="passenger-route">あなたの駅の歌 Your station song — 1駅 = 1音</div>
+      </div>
+      <button class="passenger-play-btn" id="passenger-play-btn" type="button" disabled>🎵 歌をきく Play my song</button>
+      <div class="passenger-share-preview" id="passenger-share-preview" aria-label="駅の歌シェア文プレビュー" hidden></div>
+      <button class="passenger-share-copy" id="passenger-share-copy" type="button" hidden>📋 駅の歌シェア文をコピー</button>
     </div>
 
     <div class="panel">
@@ -944,12 +977,23 @@ html{background:#bfe8ff}
   (Array.isArray(saved.variantStamps)?saved.variantStamps:[]).forEach(function(k){ variantStamps[k]=true; });
   var stampPress = (saved.stampPress && typeof saved.stampPress==="object" && !Array.isArray(saved.stampPress)) ? saved.stampPress : {};
   var eveningStamps = (saved.eveningStamps && typeof saved.eveningStamps==="object" && !Array.isArray(saved.eveningStamps)) ? saved.eveningStamps : {};
+  var passengerOrder = [];
+  (Array.isArray(saved.passengerOrder)?saved.passengerOrder:[]).forEach(function(name){
+    if(collected[name] && passengerOrder.indexOf(name)<0) passengerOrder.push(name);
+  });
+  STATIONS.forEach(function(st){ if(collected[st.name] && passengerOrder.indexOf(st.name)<0) passengerOrder.push(st.name); });
+  function collectStation(name){
+    var isNew = !collected[name];
+    collected[name] = true;
+    if(passengerOrder.indexOf(name)<0) passengerOrder.push(name);
+    return isNew;
+  }
   function saveProgress(){
     try{
       if(window.localStorage) localStorage.setItem(SAVE_KEY, JSON.stringify({
         collected:Object.keys(collected), best:best, bestCorrect:bestCorrect,
         streakDays:streakDays, lastPlayed:playedToday?todayKey:(saved.lastPlayed||null),
-        playedDates:playedDates, todayDate:todayKey, todayBest:todayBest, variantStamps:Object.keys(variantStamps), stampPress:stampPress, eveningStamps:eveningStamps
+        playedDates:playedDates, todayDate:todayKey, todayBest:todayBest, variantStamps:Object.keys(variantStamps), stampPress:stampPress, eveningStamps:eveningStamps, passengerOrder:passengerOrder
       }));
     }catch(e){ /* private mode etc: keep playing in-memory */ }
   }
@@ -1019,13 +1063,14 @@ function finishStampPress(){
   card.classList.remove("pressing");
   if(card.classList.contains("stamp-done")) return;
   stampPress[jstDateKey()] = {station:st.name, ink:selectedInk.color, inkName:selectedInk.name};
-  collected[st.name] = true;
+  var stampWasNew = collectStation(st.name);
   saveProgress();
   awardVariantStamps(st);
   sfxStampPress();
   buzz(35);
+  if(stampWasNew) sfxPassengerChime(st, .22);
   renderHome();
-  toast("🎉 " + st.name + "スタンプGET！");
+  toast("🎉 " + st.name + "スタンプGET！" + (stampWasNew ? " +1乗客♪" : ""));
 }
 /* ---------------- v6 morning kind word + evening thank-you ---------------- */
 var KIND_WORDS = [
@@ -1100,6 +1145,70 @@ function finishEveningStamp(){
   buzz(35);
   renderHome();
   toast("🌙 ありがとうスタンプGET！駅にお花が咲いたよ🌸");
+}
+/* ---------------- v7 passenger + chime song ---------------- */
+var PASSENGER_FACES = ["🐰","🐱","🐶","🦊","🐼","🐨","🦉","🐸","🐷","🦫","🐯","🦁","🐮","🐵","🐧","🦆","🐢","🦔"];
+var CHIME_NAMES = ["ド","レ","ミ","ソ","ラ"];
+var CHIME_SEMITONES = [0,2,4,7,9];
+function stationIndex(station){ return STATIONS.indexOf(station); }
+function chimeNoteName(station){
+  var idx = Math.max(0, stationIndex(station)) % 15;
+  return CHIME_NAMES[idx % 5] + (idx>=10 ? "''" : (idx>=5 ? "'" : ""));
+}
+function chimeFreq(station){
+  var idx = Math.max(0, stationIndex(station)) % 15;
+  var semis = CHIME_SEMITONES[idx % 5] + Math.floor(idx/5)*12;
+  return 523.25 * Math.pow(2, semis/12);
+}
+function songStations(){
+  return passengerOrder.map(function(name){
+    return STATIONS.filter(function(st){ return st.name===name; })[0];
+  }).filter(Boolean);
+}
+function sfxPassengerChime(station, delay){
+  var f = chimeFreq(station), d = delay||0;
+  tone(f, 1.25, "sine", d, .20);
+  tone(f*2, .9, "sine", d, .07);
+  tone(f*3, .6, "sine", d, .025);
+}
+function playPassengerSong(){
+  var list = songStations();
+  if(!list.length){ toast("まず1駅集めてね🚃 Collect one station first"); return; }
+  if(!ensureAudio()){ toast("音をオンにしてね 🔊 Turn sound on"); return; }
+  list.forEach(function(st, i){ sfxPassengerChime(st, .05 + i*.42); });
+  toast("🎵 あなたの駅の歌 " + list.length + "音");
+}
+function passengerShareText(){
+  var list = songStations();
+  return "🚃 駅タップ 乗客と駅の歌\n" +
+    "乗客" + list.length + "人、私の駅の歌ができたよ🎵\n" +
+    list.map(function(st){ return st.name; }).join("→") + "\n" +
+    "♪ " + list.map(chimeNoteName).join(" ") + "\n" +
+    (list.length>=STATIONS.length ? "全36駅コンプリート！🏆\n" : "あと" + (STATIONS.length-list.length) + "駅で全36駅！\n") +
+    "あなたの歌も作ってみて！LINEで無料👇\n" + LINE_LINK;
+}
+function renderPassengerChime(){
+  var list = songStations(), n = list.length;
+  $("passenger-count").textContent = n + " / " + STATIONS.length;
+  $("passenger-left").innerHTML = n>=STATIONS.length
+    ? "全36駅コンプリート！乗客みんな乗車したよ🏆<br>All 36 stations — every passenger aboard!"
+    : "あと" + (STATIONS.length-n) + "駅で満員。駅を集めると乗客+1、歌に音+1。<br>" + (STATIONS.length-n) + " stations to a full train. Each station: +1 passenger, +1 note.";
+  var seats = $("passenger-seats"); seats.innerHTML = "";
+  for(var i=0;i<STATIONS.length;i++){
+    var seat = document.createElement("div");
+    seat.className = "passenger-seat" + (i<n ? " filled" : "");
+    seat.textContent = i<n ? PASSENGER_FACES[i % PASSENGER_FACES.length] : "・";
+    if(i<n) seat.title = list[i].name;
+    seats.appendChild(seat);
+  }
+  $("passenger-notes").textContent = n ? list.map(function(st){ return "♪" + chimeNoteName(st); }).join(" ") : "♪";
+  $("passenger-route").textContent = n
+    ? list.map(function(st){ return st.name; }).join(" → ")
+    : "あなたの駅の歌 Your station song — 1駅 = 1音";
+  $("passenger-play-btn").disabled = n===0;
+  $("passenger-share-preview").hidden = n===0;
+  $("passenger-share-copy").hidden = n===0;
+  if(n) $("passenger-share-preview").textContent = passengerShareText();
 }
 function dailyShareText(){
   var st = dailyStation(), j = jstNow();
@@ -1311,6 +1420,7 @@ $("home-osaka-fill").style.width = Math.round(osakaGot/osakaTotal*100) + "%";
 var book = $("home-stamp-book"); book.innerHTML = "";
 var gotStations = STATIONS.filter(function(st){return collected[st.name];});
 renderDaily();
+renderPassengerChime();
 renderTiers($("home-tiers"), $("home-cert"));
 if(gotStations.length){
   gotStations.forEach(function(st){
@@ -1512,13 +1622,13 @@ ensureAudio();
      game.locked = true;
      game.correct++;
      if(!game.learned.some(function(st){return st.name===station.name;})) game.learned.push(station);
-     var learnIsNew = !collected[station.name];
-     if(learnIsNew){ collected[station.name]=true; game.newStations.push(station); }
+     var learnIsNew = collectStation(station.name);
+     if(learnIsNew){ game.newStations.push(station); }
      saveProgress(); awardVariantStamps(station);
      card.classList.add("correct");
      card.insertAdjacentHTML("beforeend", "<span class='mark'>○</span>");
-     burst(card); sfxCorrect(game.correct); buzz(15);
-     feedback("せいかい！", "");
+     burst(card); sfxCorrect(game.correct); if(learnIsNew) sfxPassengerChime(station, .22); buzz(15);
+     feedback(learnIsNew ? "せいかい！ +1乗客♪" : "せいかい！", "");
      updateRunStrip();
      showLearnCard(station, learnIsNew);
    }else{
@@ -1551,14 +1661,15 @@ tone(1047,.18,"triangle",.1,.16);
       game.score += pts;
 
       if(!game.learned.some(function(st){return st.name===station.name;})) game.learned.push(station);
-      var isNew = !collected[station.name];
-      if(isNew){ collected[station.name] = true; game.newStations.push(station); }
+      var isNew = collectStation(station.name);
+      if(isNew){ game.newStations.push(station); }
       saveProgress(); awardVariantStamps(station);
 
       card.classList.add("correct");
       card.insertAdjacentHTML("beforeend", "<span class='mark'>○</span>");
       burst(card);
       sfxCorrect(game.combo);
+      if(isNew) sfxPassengerChime(station, .22);
       buzz(15);
 
       var bonusMsg = "";
@@ -1567,7 +1678,7 @@ tone(1047,.18,"triangle",.1,.16);
         bonusMsg = " ⏰+3秒";
         tone(1319,.2,"triangle",.12,.16);
       }
-      feedback("+" + pts + (fever ? " FEVER!" : "") + bonusMsg, bonusMsg ? "bonus" : "");
+      feedback("+" + pts + (fever ? " FEVER!" : "") + bonusMsg + (isNew ? " +1乗客♪" : ""), bonusMsg ? "bonus" : "");
       updateHud();
       setTimeout(function(){ if(game && !game.finished) nextRound(); }, 240);
     }else{
@@ -1877,6 +1988,10 @@ if(document.hidden) pauseGame();
   $("evening-press-btn").addEventListener("click", function(e){ if(e.detail===0) finishEveningStamp(); });
   $("evening-share-copy").addEventListener("click", function(){
     copyText(eveningShareText(), "コピーしました！LINEに貼ってね 💬");
+  });
+  $("passenger-play-btn").addEventListener("click", playPassengerSong);
+  $("passenger-share-copy").addEventListener("click", function(){
+    copyText(passengerShareText(), "コピーしました！LINEに貼ってね 💬");
   });
   $("daily-play-btn").addEventListener("click", function(){ startGame._forcedFirst = dailyStation(); startGame(); });
   $("daily-learn-btn").addEventListener("click", function(){ startLearn._forcedFirst = dailyStation(); startLearn(); });

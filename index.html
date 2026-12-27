@@ -585,6 +585,38 @@ padding:22px 22px 18px; text-align:center; width:min(330px,88vw); box-shadow:var
 .year-share-preview{white-space:pre-wrap;text-align:left;background:rgba(255,255,255,.14);border:2px dashed rgba(255,255,255,.5);border-radius:14px;padding:9px 12px;margin-top:12px;font-size:13.5px;font-weight:700;overflow-wrap:anywhere}
 .year-share-copy{width:100%;margin-top:9px;border:0;background:#06c755;color:#fff;border-radius:999px;padding:13px;font-weight:900;font-size:15px;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.ekiben-panel *,.year-panel *{transition:none!important}}
+/* ---------- v9 window glow-up + hatsumode ---------- */
+.window-panel{border-color:#bfe3f2;background:linear-gradient(170deg,#eef8ff,#fffdf7 72%)}
+.window-frame{position:relative;width:100%;max-width:380px;margin:12px auto 0;aspect-ratio:4/5;border:14px solid #35566e;border-radius:36px;overflow:hidden;background:linear-gradient(#bfe8ff 0 45%,#8fd0a0 45% 70%,#5aa7c7 70%);touch-action:none;cursor:pointer}
+.window-scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:16px;text-align:center}
+.window-emoji{font-size:64px;line-height:1.15}
+.window-station{font-size:34px;font-weight:900;background:rgba(255,255,255,.88);padding:6px 18px;border-radius:999px;color:var(--ink);overflow-wrap:anywhere}
+.window-spot{font-weight:800;background:rgba(255,255,255,.82);padding:5px 13px;border-radius:999px;color:var(--ink);line-height:1.5;overflow-wrap:anywhere}
+.window-spot small{display:block;color:var(--ink-soft)}
+.window-capy{font-size:52px;line-height:1.15}
+.window-capy-note{font-weight:800;background:rgba(255,255,255,.82);padding:4px 12px;border-radius:999px;color:var(--ink)}
+#window-fog{position:absolute;inset:0;width:100%;height:100%}
+.window-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(23,50,74,.85);color:#fff;padding:8px 14px;border-radius:999px;font-weight:900;white-space:nowrap;pointer-events:none}
+.window-progress{height:14px;background:#e6eef5;border-radius:999px;overflow:hidden;margin:14px auto 6px;max-width:380px}
+.window-bar{height:100%;width:0;background:linear-gradient(90deg,#35b6ff,#43d17c,#ffd34d);transition:width .25s}
+.window-pct{text-align:center;font-weight:900}
+.window-done{background:#fff8df;border:2px solid #ffd34d;border-radius:20px;padding:13px;margin-top:12px;text-align:center;font-weight:800;line-height:1.65;overflow-wrap:anywhere}
+.window-share-preview{white-space:pre-wrap;text-align:left;background:#eef8ff;border:2px dashed #9fd3ef;border-radius:14px;padding:9px 12px;margin-top:12px;font-size:13.5px;font-weight:700;overflow-wrap:anywhere}
+.window-share-copy{width:100%;margin-top:9px;border:2.5px solid var(--ink);background:#fff;border-radius:999px;padding:9px;font-weight:900;font-size:15px;cursor:pointer}
+.window-reset{width:100%;margin-top:9px;border:0;background:#eef3f7;color:#456;border-radius:999px;padding:11px;font-weight:900;font-size:14px;cursor:pointer}
+.hatsumode{margin-top:16px;background:linear-gradient(135deg,#fff1f2,#fff7e6);border:2px dashed #e88aa0;border-radius:20px;padding:14px;text-align:center}
+.hatsumode b{font-size:19px}
+.hatsumode-note{font-weight:700;line-height:1.65;margin:6px 0;overflow-wrap:anywhere}
+.hatsumode-note small{display:block;color:var(--ink-soft)}
+.hatsumode-stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}
+.hatsumode-btn{border:2.5px solid #e88aa0;background:#fff;border-radius:16px;padding:11px 4px;font-weight:900;font-size:15px;cursor:pointer;color:var(--ink);overflow-wrap:anywhere}
+.hatsumode-btn .hs-emoji{font-size:30px;display:block}
+.hatsumode-btn small{display:block;color:var(--ink-soft);font-weight:700;line-height:1.45}
+.hatsumode-btn.done{background:#ffe4ec;border-color:#e11d78}
+.hatsumode-btn:disabled{opacity:.75;cursor:default}
+.hatsumode-share-preview{white-space:pre-wrap;text-align:left;background:#fff8ec;border:2px dashed #e8a0b4;border-radius:14px;padding:9px 12px;margin-top:12px;font-size:13.5px;font-weight:700;overflow-wrap:anywhere}
+.hatsumode-share-copy{width:100%;margin-top:9px;border:2.5px solid var(--ink);background:#fff;border-radius:999px;padding:9px;font-weight:900;font-size:15px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.window-panel *{transition:none!important}}
 /* LINE MINI App endpoint build: players see only the game */
 .mode-toggle{display:none !important}
 #yt-kit,#line-notes{display:none !important}
@@ -692,6 +724,35 @@ html{background:#bfe8ff}
       </div>
       <button class="daily-share" id="daily-share-btn" type="button">📋 今日の駅をシェア用にコピー</button>
       <div class="daily-share-preview" id="daily-share-preview" aria-label="シェア文プレビュー"></div>
+    </div>
+
+    <div class="panel window-panel" id="window-panel">
+      <h2>🪟 駅の窓みがき<small>STATION WINDOW GLOW-UP</small></h2>
+      <p>指でふいて、今日の駅の景色をひらこう！<br><small>Wipe the foggy train window to reveal today's station!</small></p>
+      <div class="window-frame" id="window-frame" aria-label="くもった電車の窓。指でふいて今日の駅を見よう">
+        <div class="window-scene" id="window-scene">
+          <div class="window-emoji" id="window-emoji">🚃</div>
+          <div class="window-station" id="window-station">駅</div>
+          <div class="window-spot" id="window-spot"></div>
+          <div class="window-capy" aria-hidden="true">🦫👋</div>
+          <div class="window-capy-note">カピ車掌が手をふってるよ！</div>
+        </div>
+        <canvas id="window-fog"></canvas>
+        <div class="window-hint" id="window-hint">👆 指でふいてね</div>
+      </div>
+      <div class="window-progress"><div class="window-bar" id="window-bar"></div></div>
+      <div class="window-pct" id="window-pct">0% きれい</div>
+      <div class="window-done" id="window-done" hidden>✨ きれいになった！<br><span id="window-done-text"></span></div>
+      <div class="window-share-preview" id="window-share-preview" aria-label="窓みがきシェア文プレビュー" hidden></div>
+      <button class="window-share-copy" id="window-share-copy" type="button" hidden>📋 窓みがきをシェア用にコピー</button>
+      <button class="window-reset" id="window-reset" type="button">↺ もう一度ふく / Wipe again</button>
+      <div class="hatsumode" id="hatsumode-card">
+        <b>🎍 お正月 初詣3駅</b>
+        <p class="hatsumode-note" id="hatsumode-note">1/1–1/7・神社の近くの駅3つ<br>やさしい願いスタンプ → 年賀状カード🌸<small>Hatsumode Jan 1–7 · 3 shrine stations · kind wish stamps</small></p>
+        <div class="hatsumode-stamps" id="hatsumode-stamps"></div>
+        <div class="hatsumode-share-preview" id="hatsumode-share-preview" aria-label="初詣年賀状シェア文プレビュー" hidden></div>
+        <button class="hatsumode-share-copy" id="hatsumode-share-copy" type="button" hidden>📋 年賀状カードをシェア用にコピー</button>
+      </div>
     </div>
 
     <div class="panel evening-panel" id="evening-panel">
@@ -1043,6 +1104,9 @@ html{background:#bfe8ff}
   STATIONS.forEach(function(st){ if(collected[st.name] && passengerOrder.indexOf(st.name)<0) passengerOrder.push(st.name); });
   var ekibenChosen = (Array.isArray(saved.ekiben)?saved.ekiben:[]).filter(function(id){ return typeof id==="string"; }).slice(0,5);
   var favoriteStation = (typeof saved.favoriteStation==="string" && collected[saved.favoriteStation]) ? saved.favoriteStation : null;
+  var windowGlow = (saved.windowGlow && typeof saved.windowGlow==="object" && !Array.isArray(saved.windowGlow)) ? saved.windowGlow : {};
+  var hatsumode = (saved.hatsumode && typeof saved.hatsumode==="object" && !Array.isArray(saved.hatsumode)) ? saved.hatsumode : {};
+  if(!Array.isArray(hatsumode.stamps)) hatsumode.stamps = [];
   function collectStation(name){
     var isNew = !collected[name];
     collected[name] = true;
@@ -1054,7 +1118,7 @@ html{background:#bfe8ff}
       if(window.localStorage) localStorage.setItem(SAVE_KEY, JSON.stringify({
         collected:Object.keys(collected), best:best, bestCorrect:bestCorrect,
         streakDays:streakDays, lastPlayed:playedToday?todayKey:(saved.lastPlayed||null),
-        playedDates:playedDates, todayDate:todayKey, todayBest:todayBest, variantStamps:Object.keys(variantStamps), stampPress:stampPress, eveningStamps:eveningStamps, passengerOrder:passengerOrder, ekiben:ekibenChosen, favoriteStation:favoriteStation
+        playedDates:playedDates, todayDate:todayKey, todayBest:todayBest, variantStamps:Object.keys(variantStamps), stampPress:stampPress, eveningStamps:eveningStamps, passengerOrder:passengerOrder, ekiben:ekibenChosen, favoriteStation:favoriteStation, windowGlow:windowGlow, hatsumode:hatsumode
       }));
     }catch(e){ /* private mode etc: keep playing in-memory */ }
   }
@@ -1410,6 +1474,219 @@ function renderYearCard(){
   $("year-share-copy").hidden = n===0;
   if(n) $("year-share-preview").textContent = yearShareText();
 }
+/* ---------------- v9 window glow-up + hatsumode ---------------- */
+var HATSUMODE = [
+  {name:"伏見稲荷", wish:"商売繁盛・千本鳥居", wishEn:"Good fortune · Thousand torii gates"},
+  {name:"浅草", wish:"健康・雷門", wishEn:"Good health · Kaminarimon Gate"},
+  {name:"鎌倉", wish:"平和・大仏さま", wishEn:"Peace · Great Buddha"}
+];
+var windowDrawing = false, windowFinished = false, windowPaintedKey = "", windowListenersOn = false, windowLastSqueak = 0, windowPctNow = 0;
+function windowGlowToday(){
+  var rec = windowGlow[jstDateKey()];
+  return (rec && rec.station===dailyStation().name) ? rec : null;
+}
+function windowShareText(){
+  var st = dailyStation();
+  return "駅の窓みがき✨ ふいたら" + st.name + "が見えたよ" + (st.emoji||"🚃") + "\n" +
+    (st.spot||st.name) + " · " + (st.spotEn||"") + "\n" +
+    "カピ車掌といっしょに駅タップ🚃\nLINEで無料👇\n" + LINE_LINK;
+}
+function hatsumodeActive(){
+  var j = jstNow();
+  return j.getMonth()===0 && j.getDate()>=1 && j.getDate()<=7;
+}
+function hatsumodeStamps(){
+  var j = jstNow();
+  if(hatsumode.year !== j.getFullYear()) return [];
+  return hatsumode.stamps.filter(function(name){
+    return HATSUMODE.some(function(h){ return h.name===name; });
+  });
+}
+function hatsumodeShareText(){
+  var j = jstNow();
+  return "🎍 あけましておめでとう！初詣3駅コンプリート🌸\n" +
+    HATSUMODE.map(function(h){ return "⛩️ " + h.name + "（" + h.wish + "）"; }).join("\n") + "\n" +
+    "今年もやさしい駅の旅を🚃 " + j.getFullYear() + "\n駅タップ LINEで無料👇\n" + LINE_LINK;
+}
+function windowCanvasCtx(){
+  var cv = $("window-fog");
+  try{ return cv && cv.getContext ? cv.getContext("2d") : null; }catch(e){ return null; }
+}
+function paintWindowFog(){
+  var frame = $("window-frame"), cv = $("window-fog"), ctx = windowCanvasCtx();
+  windowFinished = false; windowPctNow = 0;
+  if(frame && cv){
+    var r = frame.getBoundingClientRect ? frame.getBoundingClientRect() : {width:340,height:425};
+    cv.width = Math.max(50, Math.round(r.width||340));
+    cv.height = Math.max(50, Math.round(r.height||425));
+  }
+  if(ctx && cv){
+    ctx.globalCompositeOperation = "source-over";
+    var g = ctx.createLinearGradient(0,0,0,cv.height);
+    g.addColorStop(0,"rgba(235,245,252,.97)"); g.addColorStop(1,"rgba(205,225,238,.97)");
+    ctx.fillStyle = g; ctx.fillRect(0,0,cv.width,cv.height);
+    ctx.fillStyle = "rgba(255,255,255,.55)";
+    for(var i=0;i<70;i++){
+      ctx.beginPath();
+      ctx.arc((i*67)%cv.width,(i*113)%cv.height,3+(i%5),0,7);
+      ctx.fill();
+    }
+  }
+  updateWindowPct(0);
+}
+function clearWindowFog(){
+  var cv = $("window-fog"), ctx = windowCanvasCtx();
+  if(ctx && cv) ctx.clearRect(0,0,cv.width,cv.height);
+  updateWindowPct(100);
+}
+function updateWindowPct(v){
+  windowPctNow = v;
+  var bar = $("window-bar"), pct = $("window-pct");
+  if(bar) bar.style.width = Math.min(100, v/55*100) + "%";
+  if(pct) pct.textContent = v + "% きれい";
+}
+function sfxWindowSqueak(){
+  var now = Date.now();
+  if(now - windowLastSqueak < 180) return;
+  windowLastSqueak = now;
+  tone(900 + Math.random()*500, .09, "sine", 0, .03);
+}
+function measureWindowFog(){
+  var cv = $("window-fog"), ctx = windowCanvasCtx();
+  if(!ctx || !cv || !cv.width) return;
+  var data;
+  try{ data = ctx.getImageData(0,0,cv.width,cv.height).data; }catch(e){ return; }
+  var clear = 0, total = 0;
+  for(var i=3;i<data.length;i+=40){ total++; if(data[i]<40) clear++; }
+  var v = total ? Math.round(clear/total*100) : 0;
+  updateWindowPct(v);
+  if(v>=55 && !windowFinished) finishWindowGlow();
+}
+function wipeWindow(e){
+  if(windowFinished) return;
+  var cv = $("window-fog"), ctx = windowCanvasCtx();
+  if(!ctx || !cv) return;
+  ensureAudio();
+  var r = cv.getBoundingClientRect();
+  var x = (e.clientX - r.left) * cv.width / (r.width||cv.width);
+  var y = (e.clientY - r.top) * cv.height / (r.height||cv.height);
+  ctx.globalCompositeOperation = "destination-out";
+  var g = ctx.createRadialGradient(x,y,0,x,y,52);
+  g.addColorStop(0,"rgba(0,0,0,1)"); g.addColorStop(1,"rgba(0,0,0,0)");
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(x,y,52,0,7); ctx.fill();
+  sfxWindowSqueak();
+  measureWindowFog();
+}
+function finishWindowGlow(){
+  if(windowFinished) return;
+  windowFinished = true;
+  var st = dailyStation();
+  windowGlow[jstDateKey()] = {station:st.name, done:true, pct:100};
+  var wasNew = collectStation(st.name);
+  saveProgress();
+  awardVariantStamps(st);
+  [659,784,1047].forEach(function(f,i){ tone(f,.45,"sine",i*.16,.08); });
+  if(wasNew) sfxPassengerChime(st,.55);
+  buzz(35);
+  clearWindowFog();
+  renderHome();
+  toast("✨ " + st.name + "が見えた！" + (wasNew ? " +1乗客♪" : ""));
+}
+function resetWindowGlow(){
+  delete windowGlow[jstDateKey()];
+  saveProgress();
+  windowPaintedKey = jstDateKey() + ":" + dailyStation().name;
+  paintWindowFog();
+  renderWindowGlow();
+}
+function renderHatsumode(){
+  var active = hatsumodeActive(), stamps = hatsumodeStamps(), j = jstNow();
+  $("hatsumode-note").innerHTML = active
+    ? "初詣スタート！3駅タップして願いスタンプを集めよう⛩️<br>完成したら年賀状カードがシェアできるよ🌸<small>Hatsumode is on! Tap the 3 shrine stations.</small>"
+    : "1/1–1/7・神社の近くの駅3つ（次は" + (j.getMonth()===0 && j.getDate()>7 ? (j.getFullYear()+1) : j.getFullYear()) + "年1月1日）<br>やさしい願いスタンプ → 年賀状カード🌸<small>Hatsumode Jan 1–7 · 3 shrine stations · kind wish stamps</small>";
+  var wrap = $("hatsumode-stamps"); wrap.innerHTML = "";
+  HATSUMODE.forEach(function(h){
+    var st = STATIONS.filter(function(x){ return x.name===h.name; })[0];
+    var done = stamps.indexOf(h.name)>=0;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "hatsumode-btn" + (done ? " done" : "");
+    btn.disabled = !active || done;
+    btn.innerHTML = "<span class='hs-emoji'>" + (done ? "⛩️✓" : "⛩️") + "</span>" + h.name +
+      "<small>" + h.wish + "<br>" + h.wishEn + "</small>";
+    btn.addEventListener("click", function(){
+      if(!hatsumodeActive()) return;
+      var cur = hatsumodeStamps();
+      if(cur.indexOf(h.name)>=0) return;
+      cur.push(h.name);
+      hatsumode = {year:jstNow().getFullYear(), stamps:cur};
+      var wasNew = st ? collectStation(st.name) : false;
+      saveProgress();
+      tone(784 + cur.length*130, .5, "sine", 0, .12);
+      buzz(30);
+      renderHome();
+      toast(cur.length>=3 ? "🎍 初詣3駅コンプリート！年賀状カード完成🌸" : "⛩️ " + h.name + " 願いスタンプGET！ " + cur.length + "/3" + (wasNew ? " +1乗客♪" : ""));
+    });
+    wrap.appendChild(btn);
+  });
+  var complete = stamps.length>=3;
+  $("hatsumode-share-preview").hidden = !complete;
+  $("hatsumode-share-copy").hidden = !complete;
+  if(complete) $("hatsumode-share-preview").textContent = hatsumodeShareText();
+}
+function renderWindowGlow(){
+  var st = dailyStation(), rec = windowGlowToday();
+  $("window-emoji").textContent = st.emoji || "🚃";
+  $("window-station").textContent = st.name;
+  $("window-spot").innerHTML = (st.spot||st.name) + "<small>" + (st.spotEn||"") + " · " + st.roma + "</small>";
+  var key = jstDateKey() + ":" + st.name;
+  if(rec && rec.done){
+    windowFinished = true;
+    if(windowPaintedKey !== key + ":done"){
+      windowPaintedKey = key + ":done";
+      var frame = $("window-frame"), cv = $("window-fog");
+      if(frame && cv && !cv.width){
+        var r = frame.getBoundingClientRect ? frame.getBoundingClientRect() : {width:340,height:425};
+        cv.width = Math.max(50, Math.round(r.width||340));
+        cv.height = Math.max(50, Math.round(r.height||425));
+      }
+      clearWindowFog();
+    }else{
+      updateWindowPct(100);
+    }
+  }else if(windowPaintedKey !== key){
+    windowPaintedKey = key;
+    paintWindowFog();
+  }
+  var done = !!(rec && rec.done);
+  $("window-hint").hidden = done;
+  $("window-done").hidden = !done;
+  if(done) $("window-done-text").textContent = st.name + "の景色が見えたよ" + (st.emoji||"🌸") + " カピ車掌もにっこり！";
+  $("window-share-preview").hidden = !done;
+  $("window-share-copy").hidden = !done;
+  if(done) $("window-share-preview").textContent = windowShareText();
+  if(!windowListenersOn){
+    windowListenersOn = true;
+    var frame2 = $("window-frame");
+    frame2.addEventListener("pointerdown", function(e){
+      windowDrawing = true;
+      try{ if(frame2.setPointerCapture) frame2.setPointerCapture(e.pointerId); }catch(err){}
+      wipeWindow(e);
+    });
+    frame2.addEventListener("pointermove", function(e){ if(windowDrawing) wipeWindow(e); });
+    ["pointerup","pointercancel","pointerleave"].forEach(function(ev){
+      frame2.addEventListener(ev, function(){ windowDrawing = false; });
+    });
+    window.addEventListener("resize", function(){
+      if(!windowFinished && windowPctNow===0){
+        windowPaintedKey = "";
+        renderWindowGlow();
+      }
+    });
+  }
+  renderHatsumode();
+}
 function dailyShareText(){
   var st = dailyStation(), j = jstNow();
   var got = !!collected[st.name];
@@ -1623,6 +1900,7 @@ renderDaily();
 renderPassengerChime();
 renderEkiben();
 renderYearCard();
+renderWindowGlow();
 renderTiers($("home-tiers"), $("home-cert"));
 if(gotStations.length){
   gotStations.forEach(function(st){
@@ -2201,6 +2479,13 @@ if(document.hidden) pauseGame();
   $("ekiben-reset").addEventListener("click", resetEkiben);
   $("year-share-copy").addEventListener("click", function(){
     copyText(yearShareText(), "コピーしました！LINEに貼ってね 💬");
+  });
+  $("window-share-copy").addEventListener("click", function(){
+    copyText(windowShareText(), "コピーしました！LINEに貼ってね 💬");
+  });
+  $("window-reset").addEventListener("click", resetWindowGlow);
+  $("hatsumode-share-copy").addEventListener("click", function(){
+    copyText(hatsumodeShareText(), "コピーしました！LINEに貼ってね 💬");
   });
   $("daily-play-btn").addEventListener("click", function(){ startGame._forcedFirst = dailyStation(); startGame(); });
   $("daily-learn-btn").addEventListener("click", function(){ startLearn._forcedFirst = dailyStation(); startLearn(); });

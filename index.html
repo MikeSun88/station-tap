@@ -669,6 +669,39 @@ padding:22px 22px 18px; text-align:center; width:min(330px,88vw); box-shadow:var
 .layered-catchup{margin-top:14px;background:#eef8f0;border:2px dashed #7fc48f;border-radius:18px;padding:12px;line-height:1.6;font-size:14px;text-align:center;overflow-wrap:anywhere}
 .layered-catchup small{color:var(--ink-soft)}
 @media(prefers-reduced-motion:reduce){.layered-panel *{transition:none!important}}
+
+/* ---------- v11 station receipt + 6-station certificate ---------- */
+.receipt-panel{border-color:#7fc48f;background:linear-gradient(170deg,#f4fff6,#fffdf4 75%)}
+.receipt-paper{background:#fffdf4;border-radius:6px;padding:18px 16px;font-family:ui-monospace,Menlo,monospace;box-shadow:0 8px 24px rgba(38,50,56,.14);position:relative;margin-top:12px;text-align:left}
+.receipt-paper:before,.receipt-paper:after{content:"";position:absolute;left:0;right:0;height:10px;background:radial-gradient(circle at 8px 5px,transparent 6px,#fffdf4 6.5px);background-size:16px 10px}
+.receipt-paper:before{top:-9px;transform:rotate(180deg)}.receipt-paper:after{bottom:-9px}
+.receipt-head{text-align:center;font-weight:900;font-size:17px}.receipt-sub{text-align:center;color:var(--ink-soft);font-size:12px;margin:4px 0 8px;font-family:system-ui,sans-serif}
+.receipt-line{border-top:2px dashed #cfd8dc;margin:9px 0}
+.receipt-row{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:15px;font-weight:700}
+.receipt-row.empty{color:#b0bec5;font-weight:400}
+.receipt-total{display:flex;justify-content:space-between;font-weight:900;font-size:16px;padding-top:4px}
+.receipt-regular{background:#e8f6ec;border-radius:14px;padding:11px;margin-top:11px;font-family:system-ui,sans-serif;font-size:15px;line-height:1.55;font-weight:700}
+.receipt-regular small{display:block;color:var(--ink-soft);font-weight:600}
+.receipt-progress{height:14px;background:#e3efe6;border-radius:999px;overflow:hidden;margin:12px 0 6px}
+.receipt-bar{height:100%;width:0;background:linear-gradient(90deg,#43a047,#fdd835);transition:width .5s ease}
+.receipt-stage{font-weight:900;text-align:center}
+@keyframes receiptPulse{0%,100%{box-shadow:0 0 0 0 rgba(46,158,91,.55);transform:scale(1)}50%{box-shadow:0 0 0 16px rgba(46,158,91,0);transform:scale(1.03)}}
+.receipt-cta{width:100%;border:0;border-radius:999px;padding:16px 12px;font-size:18px;font-weight:900;background:#2e9e5b;color:#fff;cursor:pointer;margin-top:10px;overflow-wrap:anywhere}
+.receipt-cta.pulse{animation:receiptPulse 1.2s ease-in-out infinite;outline:3px solid #ffd34d}
+.receipt-cta:active{transform:scale(.97)}
+.receipt-cert{background:linear-gradient(160deg,#fff8e1,#fff);border:4px double #d4a017;border-radius:18px;padding:18px;text-align:center;margin-top:16px}
+.receipt-cert h3{margin:4px 0;font-size:22px}
+.receipt-chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:11px 0}
+.receipt-chip{background:#e3f2fd;border-radius:999px;padding:7px 11px;font-weight:800;font-size:14px}
+.receipt-fact{background:#f3e5f5;border-radius:14px;padding:12px;text-align:left;line-height:1.6;font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.receipt-fact small{display:block;color:var(--ink-soft)}
+.receipt-seal{width:78px;height:78px;border:3px solid #c62828;border-radius:50%;color:#c62828;display:grid;place-items:center;font-weight:900;margin:12px auto;transform:rotate(-6deg);font-size:15px;line-height:1.25;background:rgba(255,255,255,.6)}
+.receipt-promise{text-align:center;font-weight:800;color:#2e7d32;background:#e8f6ec;border-radius:18px;padding:11px 14px;margin-top:14px;line-height:1.6;overflow-wrap:anywhere}
+.receipt-promise small{display:block;color:var(--ink-soft);font-weight:700}
+.receipt-img-btn{width:100%;border:0;border-radius:999px;padding:15px;font-size:17px;font-weight:900;background:#d4a017;color:#fff;cursor:pointer;margin-top:12px}
+.receipt-share-preview{white-space:pre-wrap;text-align:left;background:#f4fff6;border:2px dashed #7fc48f;border-radius:14px;padding:9px 12px;margin-top:12px;font-size:13.5px;font-weight:700;overflow-wrap:anywhere}
+.receipt-share-copy{width:100%;margin-top:9px;border:2.5px solid var(--ink);background:#fff;border-radius:999px;padding:9px;font-weight:900;font-size:15px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.receipt-panel *{transition:none!important;animation:none!important}.receipt-cta.pulse{outline:4px solid #ffd34d}}
 /* LINE MINI App endpoint build: players see only the game */
 .mode-toggle{display:none !important}
 #yt-kit,#line-notes{display:none !important}
@@ -833,6 +866,37 @@ html{background:#bfe8ff}
       <div class="layered-share-preview" id="layered-share-preview" aria-label="重ね捺しシェア文プレビュー" hidden></div>
       <button class="layered-share-copy" id="layered-share-copy" type="button" hidden>📋 お正月カードをシェア用にコピー</button>
       <div class="layered-catchup">🌸 <b>休んだ日も大丈夫。</b>あとから重ねて、いつでも完成できるよ。罰なし。<br><small>Missed a day? Fill that layer later — no punishment, always completable.</small><br><small>広告はじゃましない No forced ads, ever.</small></div>
+    </div>
+
+
+    <div class="panel receipt-panel" id="receipt-panel">
+      <h2>🧾 駅レシート<small>STATION RECEIPT · FIRST 6 STATIONS</small></h2>
+      <p>集めた駅がレシートになるよ。6駅で最初の証明書！<br><small>Your collected stations print on a receipt. First certificate at 6!</small></p>
+      <div class="receipt-paper" id="receipt-paper">
+        <div class="receipt-head">🚃 駅タップ STATION TAP</div>
+        <div class="receipt-sub">カピ車掌の駅 · Capybara Conductor Line<br><span id="receipt-date"></span></div>
+        <div class="receipt-line"></div>
+        <div id="receipt-rows"></div>
+        <div class="receipt-line"></div>
+        <div class="receipt-total"><span>合計 TOTAL</span><span id="receipt-total">0駅 · ♪0音</span></div>
+        <div class="receipt-regular" id="receipt-regular"></div>
+      </div>
+      <div class="receipt-progress"><div class="receipt-bar" id="receipt-bar"></div></div>
+      <p class="receipt-stage" id="receipt-stage">第一ステージ 0 / 6駅</p>
+      <button class="receipt-cta pulse" id="receipt-cta" type="button">👆 最初の駅を集めよう Tap to collect</button>
+      <div class="receipt-cert" id="receipt-cert" hidden>
+        <div style="font-size:34px">🏅</div>
+        <h3>6駅達成証明書</h3>
+        <p style="margin:2px;color:var(--ink-soft)">6-Station Certificate · 第一ステージ</p>
+        <div class="receipt-chips" id="receipt-chips"></div>
+        <div class="receipt-fact" id="receipt-fact"></div>
+        <div class="receipt-seal">駅タップ<br>達成！</div>
+        <p style="font-weight:800">やさしい駅旅人 · Kind Station Traveler</p>
+      </div>
+      <button class="receipt-img-btn" id="receipt-img-btn" type="button" hidden>🖼️ 証明書の画像を保存 Save certificate image</button>
+      <div class="receipt-share-preview" id="receipt-share-preview" aria-label="駅レシートシェア文プレビュー" hidden></div>
+      <button class="receipt-share-copy" id="receipt-share-copy" type="button" hidden>📋 レシートのシェア文をコピー</button>
+      <div class="receipt-promise">📴 開いたあとは電波なしでも遊べる<small>最初に開くときはネットが必要 · Once loaded, plays without signal (internet needed to open first)<br>広告はじゃましない · No forced ads, ever</small></div>
     </div>
 
     <div class="panel evening-panel" id="evening-panel">
@@ -1418,6 +1482,108 @@ function renderPassengerChime(){
   $("passenger-share-preview").hidden = n===0;
   $("passenger-share-copy").hidden = n===0;
   if(n) $("passenger-share-preview").textContent = passengerShareText();
+}
+
+/* ---------------- v11 station receipt + 6-station certificate (real collection) ---------------- */
+var RECEIPT_REGULARS = [
+  "🦫🎩 カピ車掌「いらっしゃい！今日も来てくれてありがとう。」",
+  "🐰 うさぎ乗客「あ、また会えたね！次はどこへ行く？」",
+  "🐱 ねこ乗客「あなたの駅の歌、少し長くなったね♪」",
+  "🦊 きつね乗客「半分まで来たんだ。すごいね！」",
+  "🐼 パンダ乗客「あと少しで証明書。楽しみだね！」",
+  "🦌 鹿の乗客「あと1駅。待ってるよ！」",
+  "🦫🎩 カピ車掌「6駅達成！あなたの席、いつでも空けてるよ。」"
+];
+function receiptStations(){ return songStations().slice(0,6); }
+function receiptShareText(){
+  var list = receiptStations();
+  return "🧾 駅タップ 駅レシート\n" +
+    list.map(function(st){ return st.emoji + st.name; }).join(" → ") + "\n" +
+    "🏅 6駅達成証明書！やさしい駅旅人\n" +
+    "♪ " + list.map(chimeNoteName).join(" ") + "\n" +
+    "📴 開いたあとは電波なしでもOK・広告なし\n" +
+    "あなたのレシートも作ってみて！LINEで無料👇\n" + LINE_LINK;
+}
+function renderReceipt(){
+  var all = songStations(), list = receiptStations(), n = list.length;
+  $("receipt-date").textContent = jstNow().toLocaleDateString("ja-JP",{year:"numeric",month:"long",day:"numeric"});
+  var rows = "";
+  for(var i=0;i<6;i++){
+    rows += list[i]
+      ? "<div class='receipt-row'><span>" + list[i].emoji + " " + list[i].name + "</span><span>♪ " + chimeNoteName(list[i]) + "</span></div>"
+      : "<div class='receipt-row empty'><span>— まだ駅なし —</span><span>♪</span></div>";
+  }
+  $("receipt-rows").innerHTML = rows;
+  $("receipt-total").textContent = all.length + "駅 · ♪" + all.length + "音";
+  $("receipt-regular").innerHTML = RECEIPT_REGULARS[Math.min(n,6)] +
+    "<small>常連さんがあなたを覚えてるよ · Your regular passengers remember you.</small>";
+  $("receipt-stage").textContent = "第一ステージ " + n + " / 6駅" + (n>=6 ? " ✓達成" : " · あと" + (6-n) + "駅で証明書");
+  $("receipt-bar").style.width = Math.round(n/6*100) + "%";
+  var cta = $("receipt-cta");
+  cta.hidden = n>=6;
+  cta.classList.toggle("pulse", n===0);
+  cta.textContent = n===0 ? "👆 最初の駅を集めよう Tap to collect your first station"
+                          : "🚃 つぎの駅を集める Collect the next station";
+  var done = n>=6;
+  $("receipt-cert").hidden = !done;
+  $("receipt-img-btn").hidden = !done;
+  $("receipt-share-preview").hidden = !done;
+  $("receipt-share-copy").hidden = !done;
+  if(done){
+    $("receipt-chips").innerHTML = list.map(function(st){
+      return "<span class='receipt-chip'>" + st.emoji + " " + st.name + "</span>";
+    }).join("");
+    var last = list[5];
+    $("receipt-fact").innerHTML = "🚃 電車の思い出：" + last.name + " — " + last.fact +
+      "<small>Train memory: " + last.roma + " — " + last.factEn + "</small>";
+    $("receipt-share-preview").textContent = receiptShareText();
+  }
+}
+function wrapCanvasText(x, text, cx, y, maxWidth, lineHeight){
+  var line = "", lines = [];
+  for(var i=0;i<text.length;i++){
+    if(x.measureText(line + text[i]).width > maxWidth && line){ lines.push(line); line = text[i]; }
+    else line += text[i];
+  }
+  if(line) lines.push(line);
+  lines.forEach(function(l, i){ x.fillText(l, cx, y + i*lineHeight); });
+  return y + lines.length*lineHeight;
+}
+function downloadReceiptImage(){
+  var list = receiptStations();
+  if(list.length < 6){ toast("まず6駅集めてね🧾 Collect 6 stations first"); return; }
+  var c = document.createElement("canvas"); c.width = 1080; c.height = 1350;
+  var x = c.getContext("2d");
+  x.fillStyle = "#fff8e1"; x.fillRect(0,0,1080,1350);
+  x.strokeStyle = "#d4a017"; x.lineWidth = 10; x.strokeRect(36,36,1008,1278);
+  x.lineWidth = 3; x.strokeRect(58,58,964,1234);
+  x.textAlign = "center"; x.fillStyle = "#263238";
+  x.font = "90px sans-serif"; x.fillText("🏅", 540, 185);
+  x.font = "bold 72px sans-serif"; x.fillText("6駅達成証明書", 540, 295);
+  x.font = "34px sans-serif"; x.fillStyle = "#607d8b";
+  x.fillText("6-Station Certificate · 駅タップ STATION TAP", 540, 350);
+  x.fillStyle = "#263238"; x.font = "bold 46px sans-serif";
+  list.forEach(function(st, i){
+    x.fillText(st.emoji + " " + st.name + "  ♪" + chimeNoteName(st), 540, 455 + i*80);
+  });
+  x.font = "32px sans-serif"; x.fillStyle = "#4a148c";
+  var y = wrapCanvasText(x, "🚃 " + list[5].name + "：" + list[5].fact, 540, 955, 880, 44);
+  x.fillStyle = "#263238"; x.font = "bold 36px sans-serif";
+  x.fillText("やさしい駅旅人 · Kind Station Traveler", 540, Math.max(y+18, 1085));
+  x.strokeStyle = "#c62828"; x.lineWidth = 6;
+  x.beginPath(); x.arc(905, 1150, 80, 0, Math.PI*2); x.stroke();
+  x.fillStyle = "#c62828"; x.font = "bold 36px sans-serif";
+  x.fillText("駅タップ", 905, 1142); x.fillText("達成！", 905, 1188);
+  x.fillStyle = "#607d8b"; x.font = "27px sans-serif";
+  x.fillText("LINEで無料 miniapp.line.me/2013275615-u6NFRdGE", 470, 1265);
+  var done = function(url){
+    var a = document.createElement("a");
+    a.href = url; a.download = "station-tap-6station-certificate.png";
+    document.body.appendChild(a); a.click(); a.remove();
+    toast("🖼️ 画像を保存したよ！友だちに送ってね。");
+  };
+  if(c.toBlob) c.toBlob(function(b){ done(URL.createObjectURL(b)); }, "image/png");
+  else done(c.toDataURL("image/png"));
 }
 /* ---------------- v8 ekiben DIY + My Station Year card ---------------- */
 var EKIBEN_FOODS = [
@@ -2083,6 +2249,7 @@ var book = $("home-stamp-book"); book.innerHTML = "";
 var gotStations = STATIONS.filter(function(st){return collected[st.name];});
 renderDaily();
 renderPassengerChime();
+renderReceipt();
 renderEkiben();
 renderYearCard();
 renderWindowGlow();
@@ -2679,6 +2846,11 @@ if(document.hidden) pauseGame();
       layeredPreviewCount = +btn.getAttribute("data-layered-preview");
       renderLayeredNewYear();
     });
+  });
+  $("receipt-cta").addEventListener("click", function(){ startLearn(); });
+  $("receipt-img-btn").addEventListener("click", downloadReceiptImage);
+  $("receipt-share-copy").addEventListener("click", function(){
+    copyText(receiptShareText(), "📋 レシートのシェア文をコピーしたよ！LINEに貼ってね。");
   });
   $("layered-share-copy").addEventListener("click", function(){
     copyText(layeredShareText(), "コピーしました！LINEに貼ってね 💬");

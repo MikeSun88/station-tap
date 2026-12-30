@@ -702,6 +702,47 @@ padding:22px 22px 18px; text-align:center; width:min(330px,88vw); box-shadow:var
 .receipt-share-preview{white-space:pre-wrap;text-align:left;background:#f4fff6;border:2px dashed #7fc48f;border-radius:14px;padding:9px 12px;margin-top:12px;font-size:13.5px;font-weight:700;overflow-wrap:anywhere}
 .receipt-share-copy{width:100%;margin-top:9px;border:2.5px solid var(--ink);background:#fff;border-radius:999px;padding:9px;font-weight:900;font-size:15px;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.receipt-panel *{transition:none!important;animation:none!important}.receipt-cta.pulse{outline:4px solid #ffd34d}}
+
+/* ---------- v12 capybara conductor + your-only station flower ---------- */
+.flower-panel{border-color:#a5d6a7;background:linear-gradient(170deg,#f1f8e9,#fffdf4 78%)}
+.flower-scene{position:relative;overflow:hidden;border-radius:20px;padding:16px 14px 12px;background:linear-gradient(180deg,#aee3ff,#e8fbff 58%,#cdeecb);margin-top:12px;text-align:left}
+.flower-sign{position:relative;width:max-content;max-width:100%;margin:2px auto 10px;background:#fff;border:4px solid #2e9e5b;border-radius:14px;padding:6px 16px;font-weight:900;font-size:18px;text-align:center}
+.flower-sign small{display:block;color:var(--ink-soft);font-size:10px;letter-spacing:.12em}
+.flower-conductor{position:relative;display:flex;align-items:flex-end;gap:10px}
+.flower-capy{position:relative;font-size:72px;line-height:1;filter:drop-shadow(0 6px 6px rgba(38,50,56,.18))}
+.flower-hat{position:absolute;left:26px;top:-20px;font-size:36px}
+.flower-bubble{flex:1;background:#fff;border-radius:16px;padding:12px;line-height:1.6;font-size:15px;font-weight:700;box-shadow:0 4px 14px rgba(38,50,56,.10);overflow-wrap:anywhere}
+.flower-bubble small{display:block;color:var(--ink-soft);font-weight:600}
+.flower-track{height:14px;margin-top:12px;border-top:5px solid #78909c;background:repeating-linear-gradient(90deg,transparent 0 26px,#8d6e63 26px 34px);opacity:.75}
+.flower-kind-btn{width:100%;border:0;border-radius:999px;padding:14px 12px;font-size:17px;font-weight:900;background:#ff8a65;color:#fff;cursor:pointer;margin-top:12px;overflow-wrap:anywhere}
+.flower-kind-btn:active{transform:scale(.98)}
+.flower-label{font-weight:900;margin:16px 0 8px;text-align:left}
+.flower-choices{display:flex;flex-wrap:wrap;gap:8px}
+.flower-choice{padding:10px 13px;border-radius:999px;border:2px solid #cfd8dc;background:#fff;color:#37474f;font-size:15px;font-weight:800;cursor:pointer}
+.flower-choice[aria-pressed="true"]{border-color:#2e9e5b;background:#e8f6ec;color:#1b5e20;box-shadow:0 0 0 3px rgba(46,158,91,.16)}
+.flower-ink-dot{display:inline-block;width:15px;height:15px;border-radius:50%;vertical-align:-2px;margin-right:6px;border:2px solid #fff;box-shadow:0 0 0 1px #b0bec5}
+.flower-stage{text-align:center;background:radial-gradient(circle at 50% 42%,#fffde7 0,#f1f8e9 58%,#e0f2f1 100%);border-radius:20px;padding:12px 8px 6px;margin-top:16px}
+.flower-svg{width:min(300px,82vw);height:auto;display:block;margin:0 auto}
+.flower-name{font-size:20px;font-weight:900;margin:4px 0 2px}
+.flower-code{color:var(--ink-soft);font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.flower-progress{height:14px;background:#e3efe6;border-radius:999px;overflow:hidden;margin:12px 0 6px}
+.flower-bar{height:100%;width:0;background:linear-gradient(90deg,#66bb6a,#fdd835,#ff8a65);transition:width .5s ease}
+.flower-stage-label{font-weight:900;text-align:center}
+@keyframes flowerPulse{0%,100%{box-shadow:0 0 0 0 rgba(46,158,91,.55);transform:scale(1)}50%{box-shadow:0 0 0 16px rgba(46,158,91,0);transform:scale(1.03)}}
+.flower-cta{width:100%;border:0;border-radius:999px;padding:16px 12px;font-size:18px;font-weight:900;background:#2e9e5b;color:#fff;cursor:pointer;margin-top:10px;overflow-wrap:anywhere}
+.flower-cta.pulse{animation:flowerPulse 1.2s ease-in-out infinite;outline:3px solid #ffd34d}
+.flower-cta:active{transform:scale(.97)}
+.flower-welcome{background:linear-gradient(150deg,#fff3e0,#fff);border:2px dashed #ffb74d;border-radius:18px;padding:14px;margin-top:16px;text-align:center;line-height:1.65;overflow-wrap:anywhere}
+.flower-welcome .flower-big{font-size:32px}
+.flower-welcome-btn{width:100%;border:0;border-radius:999px;padding:13px;font-size:16px;font-weight:900;background:#ffb74d;color:#4e342e;cursor:pointer;margin-top:10px}
+.flower-welcome-text{font-weight:700;margin:10px 0 0}
+.flower-welcome-text small{display:block;color:var(--ink-soft)}
+.flower-img-btn{width:100%;border:0;border-radius:999px;padding:15px;font-size:17px;font-weight:900;background:#2e9e5b;color:#fff;cursor:pointer;margin-top:14px}
+.flower-share-preview{white-space:pre-wrap;text-align:left;background:#f4fff6;border:2px dashed #a5d6a7;border-radius:14px;padding:9px 12px;margin-top:12px;font-size:13.5px;font-weight:700;overflow-wrap:anywhere}
+.flower-share-copy{width:100%;margin-top:9px;border:2.5px solid var(--ink);background:#fff;border-radius:999px;padding:9px;font-weight:900;font-size:15px;cursor:pointer}
+.flower-promise{text-align:center;font-weight:800;color:#2e7d32;background:#e8f6ec;border-radius:18px;padding:11px 14px;margin-top:14px;line-height:1.6;overflow-wrap:anywhere}
+.flower-promise small{display:block;color:var(--ink-soft);font-weight:700}
+@media(prefers-reduced-motion:reduce){.flower-panel *{transition:none!important;animation:none!important}.flower-cta.pulse{outline:4px solid #ffd34d}}
 /* LINE MINI App endpoint build: players see only the game */
 .mode-toggle{display:none !important}
 #yt-kit,#line-notes{display:none !important}
@@ -897,6 +938,44 @@ html{background:#bfe8ff}
       <div class="receipt-share-preview" id="receipt-share-preview" aria-label="駅レシートシェア文プレビュー" hidden></div>
       <button class="receipt-share-copy" id="receipt-share-copy" type="button" hidden>📋 レシートのシェア文をコピー</button>
       <div class="receipt-promise">📴 開いたあとは電波なしでも遊べる<small>最初に開くときはネットが必要 · Once loaded, plays without signal (internet needed to open first)<br>広告はじゃましない · No forced ads, ever</small></div>
+    </div>
+
+
+    <div class="panel flower-panel" id="flower-panel">
+      <h2>🌸 あなただけの駅の花<small>YOUR-ONLY STATION FLOWER</small></h2>
+      <p>集めた駅1つで、花びら1枚。8駅で満開！<br><small>One collected station grows one petal. Full bloom at 8!</small></p>
+      <div class="flower-scene">
+        <div class="flower-sign">カピバラ駅<small>CAPYBARA STATION</small></div>
+        <div class="flower-conductor">
+          <div class="flower-capy"><span class="flower-hat">🎩</span>🦫</div>
+          <div class="flower-bubble" id="flower-kind-text"></div>
+        </div>
+        <div class="flower-track"></div>
+        <button class="flower-kind-btn" id="flower-kind-btn" type="button">💛 カピ車掌のやさしい一コマ One kind moment</button>
+      </div>
+      <div class="flower-label">🖋️ インク Ink</div>
+      <div class="flower-choices" id="flower-ink-choices"></div>
+      <div class="flower-label">🚃 駅 Station（集めた駅から）</div>
+      <div class="flower-choices" id="flower-station-choices"></div>
+      <div class="flower-stage">
+        <svg class="flower-svg" id="flower-svg" viewBox="0 0 320 360" role="img" aria-label="あなただけの駅の花"></svg>
+        <div class="flower-name" id="flower-name"></div>
+        <div class="flower-code" id="flower-code"></div>
+      </div>
+      <div class="flower-progress"><div class="flower-bar" id="flower-bar"></div></div>
+      <p class="flower-stage-label" id="flower-stage-label"></p>
+      <button class="flower-cta" id="flower-cta" type="button">🌱 つぎの駅を集めて花びら1枚</button>
+      <div class="flower-welcome">
+        <div class="flower-big">🏠🦫💛</div>
+        <b>おかえり復刻 Welcome back</b>
+        <p style="margin:6px 0 0">何日休んでも、花は枯れません。カピ車掌が待っていて、花びらもそのままです。<br><small>Missed some days? Your flower never wilts. No punishment.</small></p>
+        <button class="flower-welcome-btn" id="flower-welcome-btn" type="button">「ただいま」と言う Say “I’m back”</button>
+        <p class="flower-welcome-text" id="flower-welcome-text"></p>
+      </div>
+      <button class="flower-img-btn" id="flower-img-btn" type="button">🖼️ 花のカード画像を保存 Save flower card image</button>
+      <div class="flower-share-preview" id="flower-share-preview" aria-label="駅の花シェア文プレビュー"></div>
+      <button class="flower-share-copy" id="flower-share-copy" type="button">📋 花のシェア文をコピー</button>
+      <div class="flower-promise">💛 広告はじゃましない · No forced ads, ever<small>開いたあとは電波なしでも遊べる（最初に開くときはネットが必要）<br>Once loaded, plays without signal (internet needed to open first)</small></div>
     </div>
 
     <div class="panel evening-panel" id="evening-panel">
@@ -1255,6 +1334,7 @@ html{background:#bfe8ff}
   if(!Array.isArray(layeredNewYear.layers)) layeredNewYear.layers = [];
   layeredNewYear.layers = layeredNewYear.layers.filter(function(n){ return n>=1 && n<=7; }).sort(function(a,b){ return a-b; });
   if(!layeredNewYear.dates || typeof layeredNewYear.dates!=="object" || Array.isArray(layeredNewYear.dates)) layeredNewYear.dates = {};
+  var flower = (saved.flower && typeof saved.flower==="object" && !Array.isArray(saved.flower)) ? saved.flower : {};
   function collectStation(name){
     var isNew = !collected[name];
     collected[name] = true;
@@ -1266,7 +1346,7 @@ html{background:#bfe8ff}
       if(window.localStorage) localStorage.setItem(SAVE_KEY, JSON.stringify({
         collected:Object.keys(collected), best:best, bestCorrect:bestCorrect,
         streakDays:streakDays, lastPlayed:playedToday?todayKey:(saved.lastPlayed||null),
-        playedDates:playedDates, todayDate:todayKey, todayBest:todayBest, variantStamps:Object.keys(variantStamps), stampPress:stampPress, eveningStamps:eveningStamps, passengerOrder:passengerOrder, ekiben:ekibenChosen, favoriteStation:favoriteStation, windowGlow:windowGlow, hatsumode:hatsumode, layeredNewYear:layeredNewYear
+        playedDates:playedDates, todayDate:todayKey, todayBest:todayBest, variantStamps:Object.keys(variantStamps), stampPress:stampPress, eveningStamps:eveningStamps, passengerOrder:passengerOrder, ekiben:ekibenChosen, favoriteStation:favoriteStation, windowGlow:windowGlow, hatsumode:hatsumode, layeredNewYear:layeredNewYear, flower:flower
       }));
     }catch(e){ /* private mode etc: keep playing in-memory */ }
   }
@@ -1581,6 +1661,191 @@ function downloadReceiptImage(){
     a.href = url; a.download = "station-tap-6station-certificate.png";
     document.body.appendChild(a); a.click(); a.remove();
     toast("🖼️ 画像を保存したよ！友だちに送ってね。");
+  };
+  if(c.toBlob) c.toBlob(function(b){ done(URL.createObjectURL(b)); }, "image/png");
+  else done(c.toDataURL("image/png"));
+}
+
+/* ---------------- v12 capybara conductor + your-only station flower (real collection) ---------------- */
+var FLOWER_INKS = [
+  {id:"green", jp:"緑インク", en:"Green", main:"#43a047", light:"#a5d6a7", deep:"#1b5e20"},
+  {id:"red", jp:"赤インク", en:"Red", main:"#e53935", light:"#ffcdd2", deep:"#b71c1c"},
+  {id:"blue", jp:"青インク", en:"Blue", main:"#1e88e5", light:"#bbdefb", deep:"#0d47a1"},
+  {id:"pink", jp:"ピンクインク", en:"Pink", main:"#ec407a", light:"#f8bbd0", deep:"#880e4f"},
+  {id:"gold", jp:"金インク", en:"Gold", main:"#f9a825", light:"#fff9c4", deep:"#e65100"}
+];
+var FLOWER_SEASONS = [
+  {id:"spring", jp:"春", en:"Spring", emoji:"🌸", accent:"#f48fb1", center:"#fff176", sky:"#fff0f5"},
+  {id:"summer", jp:"夏", en:"Summer", emoji:"🌻", accent:"#29b6f6", center:"#ffca28", sky:"#e1f5fe"},
+  {id:"autumn", jp:"秋", en:"Autumn", emoji:"🍁", accent:"#fb8c00", center:"#ffe082", sky:"#fff3e0"},
+  {id:"winter", jp:"冬", en:"Winter", emoji:"❄️", accent:"#90caf9", center:"#ffffff", sky:"#e3f2fd"}
+];
+var FLOWER_KIND = [
+  ["カピ車掌「おはよう。今日も来てくれてありがとう。席、空けてあるよ。」","“Good morning. Thanks for coming today. I saved your seat.”"],
+  ["カピ車掌「雨の日は、ここで少し休んでいってね。温かいお茶どうぞ。」","“On rainy days, rest here a while. Warm tea for you.”"],
+  ["カピ車掌「急がなくて大丈夫。次の電車も、ぼくが待ってるよ。」","“No need to rush. I’ll be waiting for the next train too.”"],
+  ["カピ車掌「今日の花、昨日より少し開いたね。よく来たね。」","“Your flower opened a little more today. Glad you came.”"],
+  ["カピ車掌「疲れた日は、座って景色を見るだけでも旅だよ。」","“On tired days, just sitting and watching the view is a journey too.”"]
+];
+var flowerKindIndex = 0;
+function flowerSeason(){
+  var m = jstNow().getMonth()+1;
+  return FLOWER_SEASONS[m>=3&&m<=5 ? 0 : m>=6&&m<=8 ? 1 : m>=9&&m<=11 ? 2 : 3];
+}
+function flowerInk(){
+  return FLOWER_INKS.filter(function(x){ return x.id===flower.ink; })[0] || FLOWER_INKS[3];
+}
+function flowerStation(){
+  var list = songStations();
+  var picked = list.filter(function(st){ return st.name===flower.station; })[0];
+  return picked || list[0] || dailyStation();
+}
+function flowerPetals(){ return Math.min(songStations().length, 8); }
+function flowerHash(text){
+  var h = 2166136261;
+  for(var i=0;i<text.length;i++){ h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function flowerSeed(){
+  return flowerHash(flowerInk().id + "|" + flowerStation().name + "|" + flowerSeason().id);
+}
+function flowerCode(){
+  return "No. " + String(flowerSeed() % 100000).padStart(5, "0");
+}
+function flowerRand(seed){
+  var x = seed || 1;
+  return function(){ x ^= x<<13; x ^= x>>>17; x ^= x<<5; return (x>>>0)/4294967296; };
+}
+function flowerPetalPath(len, wid){
+  return "M160 150 C " + (160-wid) + " " + (150-len*.42) + ", " + (160-wid*.72) + " " + (150-len*.86) +
+    ", 160 " + (150-len) + " C " + (160+wid*.72) + " " + (150-len*.86) + ", " + (160+wid) + " " +
+    (150-len*.42) + ", 160 150 Z";
+}
+function drawFlower(){
+  var ink = flowerInk(), st = flowerStation(), season = flowerSeason(), petals = flowerPetals();
+  var rand = flowerRand(flowerSeed());
+  var shape = .84 + (flowerHash(st.name) % 33)/100;
+  var leaf = ["#43a047","#00897b","#7cb342","#558b2f","#2e7d32","#689f38"][flowerHash(st.name) % 6];
+  var baseLen = 82 + rand()*22, baseWid = (34 + rand()*12) * shape, offset = rand()*24 - 12;
+  var filled = "", ghosts = "";
+  for(var i=0;i<8;i++){
+    var angle = offset + i*45, len = baseLen*(.92 + rand()*.16), wid = baseWid*(.9 + rand()*.2);
+    var d = flowerPetalPath(len, wid);
+    if(i < petals){
+      filled += "<path d='" + d + "' transform='rotate(" + angle + " 160 150)' fill='" +
+        (i%2 ? ink.light : ink.main) + "' stroke='" + ink.deep + "' stroke-width='3' stroke-linejoin='round' opacity='.96'/>";
+      filled += "<path d='M160 146 L160 " + (158-len) + "' transform='rotate(" + angle +
+        " 160 150)' stroke='" + season.accent + "' stroke-width='3' stroke-linecap='round' opacity='.65'/>";
+    }else{
+      ghosts += "<path d='" + d + "' transform='rotate(" + angle +
+        " 160 150)' fill='#ffffff' stroke='#b0bec5' stroke-width='2.5' stroke-dasharray='7 7' opacity='.72'/>";
+    }
+  }
+  var dots = "", dotCount = 5 + Math.floor(rand()*5);
+  for(var j=0;j<dotCount;j++){
+    var a = rand()*Math.PI*2, r = rand()*22;
+    dots += "<circle cx='" + (160 + Math.cos(a)*r) + "' cy='" + (150 + Math.sin(a)*r) +
+      "' r='" + (3 + rand()*3) + "' fill='" + ink.deep + "' opacity='.72'/>";
+  }
+  var bloom = petals===8 ? "🌸 満開！ Full bloom!" : petals===0 ? "🌱 つぼみ Bud" : "🌿 育ってる Growing";
+  $("flower-svg").innerHTML =
+    "<circle cx='160' cy='150' r='132' fill='" + season.sky + "'/>" +
+    "<text x='42' y='62' font-size='30'>" + season.emoji + "</text>" +
+    "<text x='252' y='62' font-size='30'>" + (st.emoji||"🚃") + "</text>" +
+    "<path d='M160 168 C156 224 164 272 158 326' fill='none' stroke='#2e7d32' stroke-width='9' stroke-linecap='round'/>" +
+    "<path d='M160 258 C116 238 92 246 76 276 C108 292 142 286 160 258Z' fill='" + leaf + "'/>" +
+    "<path d='M161 286 C202 262 230 270 246 300 C214 318 178 312 161 286Z' fill='" + leaf + "' opacity='.82'/>" +
+    ghosts + filled +
+    "<circle cx='160' cy='150' r='37' fill='" + season.center + "' stroke='" + ink.deep + "' stroke-width='4'/>" +
+    dots +
+    "<text x='160' y='158' text-anchor='middle' font-size='25'>🦫</text>" +
+    "<text x='160' y='352' text-anchor='middle' font-size='17' font-weight='700' fill='#455a64'>" + bloom + "</text>";
+}
+function flowerShareText(){
+  var ink = flowerInk(), st = flowerStation(), season = flowerSeason(), petals = flowerPetals();
+  return "🌸 わたしだけの駅の花\n" +
+    (st.emoji||"🚃") + " " + st.name + " × " + season.emoji + season.jp + " × " + ink.jp + "\n" +
+    "花びら " + petals + "/8枚 · " + flowerCode() + (petals===8 ? " · 満開！🌸" : "") + "\n" +
+    "🦫🎩 カピ車掌と駅タップで育ててるよ\n" +
+    "何日休んでも枯れない、おかえり復刻💛\n" +
+    "あなたの花も育ててみて！LINEで無料👇\n" + LINE_LINK;
+}
+function renderFlower(){
+  var ink = flowerInk(), st = flowerStation(), season = flowerSeason();
+  var total = songStations().length, petals = flowerPetals();
+  $("flower-kind-text").innerHTML = FLOWER_KIND[flowerKindIndex][0] +
+    "<small>" + FLOWER_KIND[flowerKindIndex][1] + "</small>";
+  var inkBox = $("flower-ink-choices"); inkBox.innerHTML = "";
+  FLOWER_INKS.forEach(function(x){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "flower-choice";
+    b.setAttribute("aria-pressed", String(x.id===ink.id));
+    b.innerHTML = "<span class='flower-ink-dot' style='background:" + x.main + "'></span>" + x.jp + " " + x.en;
+    b.addEventListener("click", function(){ flower.ink = x.id; saveProgress(); renderFlower(); });
+    inkBox.appendChild(b);
+  });
+  var stBox = $("flower-station-choices"); stBox.innerHTML = "";
+  var choices = songStations().slice(0,6);
+  if(!choices.length) choices = [dailyStation()];
+  choices.forEach(function(x){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "flower-choice";
+    b.setAttribute("aria-pressed", String(x.name===st.name));
+    b.textContent = (x.emoji||"🚃") + " " + x.name + " " + x.roma;
+    b.addEventListener("click", function(){ flower.station = x.name; saveProgress(); renderFlower(); });
+    stBox.appendChild(b);
+  });
+  drawFlower();
+  $("flower-name").textContent = st.name + "の" + season.jp + "花";
+  $("flower-code").innerHTML = ink.jp + " × " + st.name + " × " + season.jp + " · " + flowerCode() +
+    "<br>" + ink.en + " ink × " + st.roma + " × " + season.en + " — your-only flower";
+  $("flower-bar").style.width = Math.round(petals/8*100) + "%";
+  $("flower-stage-label").textContent = "集めた駅 " + total + "駅 · 花びら " + petals + " / 8枚" +
+    (petals===8 ? " · 満開！🌸" : " · あと" + (8-petals) + "駅で満開");
+  var cta = $("flower-cta");
+  cta.hidden = petals>=8;
+  cta.classList.toggle("pulse", total===0);
+  cta.textContent = total===0 ? "👆 最初の駅を集めよう Tap to collect your first station"
+                              : "🌱 つぎの駅を集めて花びら1枚 Collect the next station";
+  $("flower-share-preview").textContent = flowerShareText();
+}
+function downloadFlowerImage(){
+  var ink = flowerInk(), st = flowerStation(), season = flowerSeason(), petals = flowerPetals();
+  var leaf = ["#43a047","#00897b","#7cb342","#558b2f","#2e7d32","#689f38"][flowerHash(st.name) % 6];
+  var c = document.createElement("canvas"); c.width = 1080; c.height = 1350;
+  var x = c.getContext("2d"), rand = flowerRand(flowerSeed());
+  x.fillStyle = "#f1f8e9"; x.fillRect(0,0,1080,1350);
+  x.strokeStyle = "#66bb6a"; x.lineWidth = 12; x.strokeRect(36,36,1008,1278);
+  x.textAlign = "center"; x.fillStyle = "#263238";
+  x.font = "bold 62px sans-serif"; x.fillText("あなただけの駅の花", 540, 130);
+  x.font = "34px sans-serif"; x.fillStyle = "#607d8b";
+  x.fillText(st.name + " × " + season.jp + " × " + ink.jp + " · " + flowerCode(), 540, 188);
+  x.strokeStyle = "#2e7d32"; x.lineWidth = 18; x.lineCap = "round";
+  x.beginPath(); x.moveTo(540,650); x.quadraticCurveTo(525,850,540,1080); x.stroke();
+  x.fillStyle = leaf;
+  x.beginPath(); x.ellipse(430,930,130,58,-.45,0,Math.PI*2); x.fill();
+  x.beginPath(); x.ellipse(655,990,130,58,.45,0,Math.PI*2); x.fill();
+  for(var i=0;i<8;i++){
+    var a = (i*45-90)*Math.PI/180, len = 250 + rand()*45, wid = 92 + rand()*28;
+    x.save(); x.translate(540,560); x.rotate(a);
+    x.beginPath(); x.ellipse(len/2,0,len/2,wid/2,0,0,Math.PI*2);
+    if(i < petals){ x.fillStyle = i%2 ? ink.light : ink.main; x.fill(); x.strokeStyle = ink.deep; x.lineWidth = 7; x.stroke(); }
+    else{ x.fillStyle = "#ffffff"; x.fill(); x.strokeStyle = "#b0bec5"; x.lineWidth = 5; x.setLineDash([16,14]); x.stroke(); x.setLineDash([]); }
+    x.restore();
+  }
+  x.beginPath(); x.arc(540,560,105,0,Math.PI*2); x.fillStyle = season.center; x.fill();
+  x.strokeStyle = ink.deep; x.lineWidth = 10; x.stroke();
+  x.font = "76px sans-serif"; x.fillText("🦫", 540, 588);
+  x.fillStyle = "#263238"; x.font = "bold 52px sans-serif";
+  x.fillText("花びら " + petals + "/8枚" + (petals===8 ? " · 満開！" : ""), 540, 1170);
+  x.font = "32px sans-serif"; x.fillStyle = "#607d8b";
+  x.fillText("🦫🎩 カピ車掌と駅タップ · LINEで無料", 540, 1235);
+  x.fillText("miniapp.line.me/2013275615-u6NFRdGE", 540, 1285);
+  var done = function(url){
+    var a = document.createElement("a");
+    a.href = url; a.download = "station-tap-my-flower.png";
+    document.body.appendChild(a); a.click(); a.remove();
+    toast("🖼️ 花のカードを保存したよ！友だちに送ってね。");
   };
   if(c.toBlob) c.toBlob(function(b){ done(URL.createObjectURL(b)); }, "image/png");
   else done(c.toDataURL("image/png"));
@@ -2250,6 +2515,8 @@ var gotStations = STATIONS.filter(function(st){return collected[st.name];});
 renderDaily();
 renderPassengerChime();
 renderReceipt();
+renderReceipt();
+renderFlower();
 renderEkiben();
 renderYearCard();
 renderWindowGlow();
@@ -2851,6 +3118,20 @@ if(document.hidden) pauseGame();
   $("receipt-img-btn").addEventListener("click", downloadReceiptImage);
   $("receipt-share-copy").addEventListener("click", function(){
     copyText(receiptShareText(), "📋 レシートのシェア文をコピーしたよ！LINEに貼ってね。");
+  });
+  $("flower-kind-btn").addEventListener("click", function(){
+    flowerKindIndex = (flowerKindIndex+1) % FLOWER_KIND.length;
+    renderFlower();
+    toast("💛 今日のやさしい一コマ。");
+  });
+  $("flower-cta").addEventListener("click", function(){ startLearn(); });
+  $("flower-welcome-btn").addEventListener("click", function(){
+    $("flower-welcome-text").innerHTML = "🦫🎩 カピ車掌「おかえり！花も席も、そのまま待ってたよ。」<small>“Welcome back! Your flower and your seat were waiting.”</small>";
+    toast("🏠 おかえり復刻：休んだ日は数えないよ。");
+  });
+  $("flower-img-btn").addEventListener("click", downloadFlowerImage);
+  $("flower-share-copy").addEventListener("click", function(){
+    copyText(flowerShareText(), "📋 花のシェア文をコピーしたよ！LINEに貼ってね。");
   });
   $("layered-share-copy").addEventListener("click", function(){
     copyText(layeredShareText(), "コピーしました！LINEに貼ってね 💬");
